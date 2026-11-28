@@ -5,6 +5,10 @@ tags: [az-oyunlari, karar]
 
 Yeni karar en üste eklenir. Biçim: ID · tarih · karar · gerekçe · geri alınabilir mi.
 
+## A-07 · 2026-11-28 · Özel masa (F-02): her koltuk serbest, gelen koltuğunu seçer, kurucu başlatır, kopanın yerine bot
+Kullanıcı kararları (2026-11-28, dört soru): (1) 4 kişilik özel masada her koltuk arkadaş ya da bot olabilir: 4 insan 2'ye 2, insan+bot vs insan+bot, insanlar rakip de olabilir. (2) Davetle gelen boş koltuklardan birini kendisi seçer (takımını seçer), başlamadan değiştirebilir; ilk girişte önce partner koltuğuna oturtulur. (3) Oyunu masayı kuran "Başlat" ile başlatır; o an boş kalan koltuklara yapay zekâ oturur. Kurucu boş bir koltuğu önceden bota da verebilir. (4) Oyun sırasında bağlantısı 60 sn'den uzun kopanın koltuğunu bot oynar (yalnız o koltuğun kendi gözlemiyle); jetonla dönen koltuğunu geri alır. "Masadan çık" ile bilerek çıkanın yerine bot hemen geçer.
+Uygulama kararları (Claude, kullanıcı itiraz etmedi): davet kodu 5 karakter (karışan I, L, O, 0, 1 yok), bağlantı `?oda=KOD`; masa kurma ekranında F-06'nın yeri var ama yalnız motorda olan modlar açık (101; 4 kişi takımlı ya da 2 kişi); Telefon ve takımsız "yakında". Otomatik eşleşme (4 kişilik bekleme odası, "Bota karşı (2 kişi)") değişmedi; bot devralma yalnız özel masada (otomatik odada eski davranış). Aynı ad bayrağı (`team_full_info`, tez D-27) artık koltuk bazlı: yalnız aynı takımın iki koltuğunda aynı ad. Kayıtta `human_seats` gerçek insan koltukları, yeni `bot_takeover` alanı o turda botun oynadığı insan koltukları. Geri alınabilir: evet.
+
 ## A-06 · 2026-11-27 · 2 kişilik 101 için güçlü bot yapılmaz
 Kullanıcı kararı. Gerekçe (kullanıcının oyun deneyimi, ölçülmedi): 2 kişilikte bazar büyük (14 taş), sonuç çoğunlukla gelen ele bağlı, beceri payı az; güçlü arama botuna yatırım değmez. 2 kişilikte bot `greedy` kalır. Not: "2 kişilik çoğunlukla şans" bir ölçüm değil; istenirse bot farkı (ör. greedy vs rastgele vs arama) sonra ölçülebilir. Geri alınabilir: evet.
 

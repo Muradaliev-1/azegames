@@ -30,7 +30,8 @@ Domino, nərd, şahmat ve lotonun tek uygulamada oynandığı, arkadaş davetli,
 | F-xx | Özellik | [[02 - Yol Haritası]] |
 | K-<oyun>-xx | Oyun kuralı (dominonun motor kuralları tezde R-xx) | [[04 - Oyun Kuralları]] |
 
-## Durum (2026-11-27)
+## Durum (2026-11-28)
+- F-02 (oyun yaratma + arkadaş davet, A-07) **yerelde bitti**: masa kur (2/4 kişi), davet kodu + `?oda=` bağlantısı, koltuk seçimi, boş koltuğa bot, kopanın yerine bot; F-06'nın ekran yeri hazır (yalnız 101 2/4 açık). Demo repolarına commit/push ve canlıya alma kullanıcı onayı bekliyor.
 - F-01: 2 kişilik 101 motoru tez reposunda hazır (`Round2`/`Match2`); **canlıda** (2026-11-27, kullanıcı onayıyla: backend `c02e31a` Render, frontend `88668b0` Vercel; bota karşı, `?mode=2`, bot şimdilik `greedy`).
 - Vault açıldı (iskelet). Uygulama kodu henüz yok; mevcut domino demosu ayrı repolarda canlıda:
   - backend `C:\Users\murad\Downloads\DominoAI\backend` → `Muradaliev-1/domino-ai-backend` → Render (FastAPI + WebSocket, bot `ismcts-rand@200`)
@@ -44,7 +45,7 @@ Domino, nərd, şahmat ve lotonun tek uygulamada oynandığı, arkadaş davetli,
 ## Sıradaki işler
 1. ~~2 kişilik kurallar (R-20..R-28) ve motor seçeneği~~ bitti (2026-11-27, tez `a0cd8b0`, 215 test, 11/11 mutant).
 2. ~~Arka uca senkron + 2 kişilik oda (yerel)~~ bitti (2026-11-27). Canlıya alındı (2026-11-27). 2 kişilik güçlü bot yapılmayacak (A-06).
-3. Oyun yaratma + arkadaş davet akışının tasarımı (F-02), içinde kendi kurallarıyla masa (F-06, A-05).
+3. ~~Oyun yaratma + arkadaş davet (F-02)~~ yerelde bitti (2026-11-28, A-07); canlıya alma kullanıcı onayıyla. Sonra F-03 Capacitor (A-03).
 4. Telefon (365): kalan kural soruları ([[04 - Oyun Kuralları]]), motor uygulama reposunda (A-05).
 
 ## Vault haritası
