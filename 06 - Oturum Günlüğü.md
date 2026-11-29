@@ -5,6 +5,12 @@ tags: [az-oyunlari, gunluk]
 
 Yeni oturum en üste eklenir.
 
+## 2026-11-29 · Yapay zekâ seviyeleri (A-12)
+- Kullanıcı sordu: eğitilmiş ajan uygulamada var mı? Yoktu (kodu çatallamayla geldi, ağırlıkları gelmemişti; canlı bot `ismcts-rand@200`, 2 kişide `greedy`). "Evet, ekle".
+- Backend: `models/E-04r_l1.npz` (tezden kopya), `game.LEVELS` (kolay/orta/zor/usta), `level_bot`; özel masa `create=4&level=...`, lobi mesajında `level`; `requirements.txt`'e `numpy` (DMC ağı numpy ile çalışır). Frontend: "Masa kur"da "Yapay zekâ" seçimi (2 kişide kapalı), masa ekranında "Yapay zekâ: Orta".
+- Hız (bu bilgisayar, 10 tur): kolay ~0, orta 0,50, zor 25,5, usta 63,4 ms/karar.
+- **Testler:** backend uygulama testleri 22 geçti (yeni T-DM14 seviye eşlemesi + her seviye tam tur, T-DM14b WebSocket özel masa `level=orta` kayıtta DMC); tsc temiz, vitest 26, e2e 12/12 (E-9'a seviye seçimi eklendi). Mutasyon: **62/62 yakalandı** (4 yeni seviye mutantı dahil). Yerel önizlemede masa Orta ile kuruldu, üç bot koltukla oyun başladı.
+
 ## 2026-11-29 · Ürün yol haritası (A-09)
 - Kullanıcı kararları: ilk sürüm yalnız domino; gezinme oyun önce (ana menü → oyunun kendi menüsü).
 - Yeni not [[07 - Ürün Yol Haritası]]: Ü0 kararlar, Ü1 uygulama iskeleti (ana menü, oda katmanını oyundan ayırma), Ü2 domino içeriği, Ü3 hesap ve arkadaşlar, Ü4 yayına hazırlık, Ü5 ilk sürüm, Ü6+ sonraki oyunlar.

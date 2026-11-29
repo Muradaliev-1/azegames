@@ -5,6 +5,15 @@ tags: [az-oyunlari, karar]
 
 Yeni karar en üste eklenir. Biçim: ID · tarih · karar · gerekçe · geri alınabilir mi.
 
+## A-12 · 2026-11-29 · Yapay zekâ seviyeleri; tezin eğitilmiş ajanı uygulamada
+Kullanıcı: "Evet, ekle" (eğitilmiş ajan insanlara karşı oynasın). Uygulama (Claude): özel masa (4 kişi) kurulurken seviye seçilir, varsayılan Zor (bugünkü bot):
+- **Kolay** `greedy` (oynayabildiği en büyük taş)
+- **Orta** `dmc:models/E-04r_l1.npz`: tezin Faz 5 eğitilmiş ajanı (DMC, ağırlıklar tez `results/models/E-04r_l1.npz`'den kopya), ~0,5 ms/karar
+- **Zor** `ismcts-rand@200` (değişmedi, otomatik 4 kişilik oda da bunu kullanır), ~25 ms/karar
+- **Usta** `hyb-rand@200:c=1.0:lam=0.5` + aynı ağ: tezin E-06 melezi, ~63 ms/karar (bu bilgisayarda; Render'da daha yavaş olabilir)
+Tezdeki ölçümler (tez 07, 4 kişilik L2 maç kazanma, `ismcts-rand@200:c=1.0`'a karşı): DMC E-04r_l1 %47,7 (yani Orta ile Zor güçte yakın, Orta'nın asıl farkı hız), melez aynı iterasyonda %55,3. Uygulamadaki Zor'da `c` varsayılan, tezin c = 1,0 ayarı değil: Zor'un tam gücü ölçülmedi. 2 kişide seviye yok (bot `greedy`): ağ ve arama 4 kişilik oyunla eğitildi/ölçüldü. Otomatik "Oyna (4 kişi)" odası şimdilik Zor.
+Geri alınabilir: evet.
+
 ## A-11 · 2026-11-29 · Giriş telefonun kendi hesabıyla; geliştirici hesapları yayında; motor uygulamaya çatallandı
 Kullanıcı cevapları (2026-11-29, U-10..U-12):
 1. **Giriş:** telefon numarasıyla değil; uygulamalarda alışılmış yol: iOS'ta Apple ile giriş, Android'de Google ile giriş. Ayrıntı (misafir, iki platformda aynı hesap) Ü3'te, U-13.

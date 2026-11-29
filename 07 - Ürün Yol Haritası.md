@@ -41,7 +41,8 @@ Neden arkadaşlık uygulama geneli: dominoda eklediğin arkadaşı nərd gelince
 **Bitti:** ana menü → domino menüsü → oyun akışı canlıda; oda katmanı domino koduna dokunmadan testli; mevcut testler ve uçtan uca testler geçer.
 
 ### Ü2 · Domino ilk sürüm içeriği
-- Açık işler: otomatik 4 kişilik odada bot devralma; demo botunun tezle senkronu (T-DM6).
+- Açık işler: otomatik 4 kişilik odada bot devralma. (Tezle senkron kalktı, A-11.)
+- **Yapay zekâ seviyeleri (A-12, yapıldı):** özel masada Kolay / Orta (tezin eğitilmiş ajanı) / Zor / Usta (melez). Kalan: otomatik odada ve 2 kişide seviye; 2 kişilik için ajan eğitimi/ölçümü.
 - **Domino tam (A-10):** 101'in 3 kişilik ve takımsız 4 kişilik modları (F-08) ve Telefon (365) (F-07): motor + test + mutant, masa kurma ekranında açılır. Her ayarda bot oynar (gücü ölçülmeden "güçlü" denmez).
 - Kurallar ekranı, temel istatistik (oynanan, kazanılan), ayarlar.
 **Bitti:** kapalı testte (5 ila 10 gerçek kullanıcı) bir hafta hatasız oynanır.
