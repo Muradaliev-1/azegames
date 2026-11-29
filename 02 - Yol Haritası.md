@@ -5,6 +5,8 @@ tags: [az-oyunlari, yol-haritasi]
 
 Tez öncelikli; uygulama işleri tezi engellemez.
 
+> Büyük resim (fazlar Ü0..Ü6, ilk sürüm yalnız domino): [[07 - Ürün Yol Haritası]]. Bu not dominonun özellik ayrıntısını tutar.
+
 ## Faz U0: Kuruluş
 - [x] Uygulama vault'u (2026-11-26)
 - [x] Uygulama GitHub reposu: özel `Muradaliev-1/azegames` (A-02, 2026-11-26)

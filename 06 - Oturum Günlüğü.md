@@ -5,6 +5,11 @@ tags: [az-oyunlari, gunluk]
 
 Yeni oturum en üste eklenir.
 
+## 2026-11-29 · Ürün yol haritası (A-09)
+- Kullanıcı kararları: ilk sürüm yalnız domino; gezinme oyun önce (ana menü → oyunun kendi menüsü).
+- Yeni not [[07 - Ürün Yol Haritası]]: Ü0 kararlar, Ü1 uygulama iskeleti (ana menü, oda katmanını oyundan ayırma), Ü2 domino içeriği, Ü3 hesap ve arkadaşlar, Ü4 yayına hazırlık, Ü5 ilk sürüm, Ü6+ sonraki oyunlar.
+- Öneri (onay bekliyor): hesap ve arkadaş listesi uygulama geneli, kurallar/masa/bot/istatistik oyuna özel. Yeni açık sorular U-04..U-09.
+
 ## 2026-11-29 · Bazardan elle çekiş (A-08)
 - Kullanıcı isteği: 2 kişilikte bazar kendiliğinden çekilmesin; oynanacak taş yoksa önüne bazar paneli gelsin, kapalı taşlara dokunarak tek tek çeksin.
 - **Arka uç:** `DemoGame.pending` (insanın bekleyen çekişi, bazar sırasıyla), `draw_one`, `must_draw`, `visible_hand`; durumda `must_draw`, el ve el sayısı bekleyen taşlar hariç, bazar sayısı onlar dahil; bekleyen varken hamle reddedilir. Yeni istemci mesajı `draw`, her dokunuşta `drew` (count 1) yayını. Devralmada bekleyeni bot tamamlar. Motor değişmedi.

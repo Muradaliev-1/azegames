@@ -43,6 +43,7 @@ Domino, nərd, şahmat ve lotonun tek uygulamada oynandığı, arkadaş davetli,
 - Domino sırası onaylı (A-03). 2 kişilik ana kurallar alındı: 7'şer taş + 14'lük bazar, yalnız zorunluyken çekme, ilk tur 1|1 → 2|2 → … → 6|6 → 0|0 (hiçbiri yoksa yeniden dağıtım), puanlama 4 kişilikle aynı.
 
 ## Sıradaki işler
+0. **Büyük sıra [[07 - Ürün Yol Haritası]]'nda (A-09).** Önce Ü0: açık sorular U-04..U-09 cevaplanır, sonra Ü1 (ana menü + oyun menüsü, oda katmanını oyundan ayırma).
 1. ~~2 kişilik kurallar (R-20..R-28) ve motor seçeneği~~ bitti (2026-11-27, tez `a0cd8b0`, 215 test, 11/11 mutant).
 2. ~~Arka uca senkron + 2 kişilik oda (yerel)~~ bitti (2026-11-27). Canlıya alındı (2026-11-27). 2 kişilik güçlü bot yapılmayacak (A-06).
 3. ~~Oyun yaratma + arkadaş davet (F-02)~~ bitti, canlıda (2026-11-29, A-07). Sonra F-03 Capacitor (A-03).
@@ -51,3 +52,4 @@ Domino, nərd, şahmat ve lotonun tek uygulamada oynandığı, arkadaş davetli,
 ## Vault haritası
 - [[01 - Vizyon]] · [[02 - Yol Haritası]] · [[03 - Karar Günlüğü]]
 - [[04 - Oyun Kuralları]] · [[05 - Öğretici Analiz]] · [[06 - Oturum Günlüğü]]
+- [[07 - Ürün Yol Haritası]] (büyük resim: ilk sürüm yalnız domino, fazlar Ü0..Ü6)

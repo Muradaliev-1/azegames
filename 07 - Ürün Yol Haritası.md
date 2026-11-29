@@ -1,0 +1,66 @@
+---
+tags: [az-oyunlari, yol-haritasi, urun]
+guncelleme: 2026-11-29
+---
+# Ürün Yol Haritası (büyük resim)
+
+Bu not uygulamanın kullanıcıya açılmasına kadar olan büyük sırayı tutar. Dominonun özellik ayrıntısı (F-xx) [[02 - Yol Haritası]]'nda kalır; burada fazlar ve "bitti" tanımları var. Kararlar [[03 - Karar Günlüğü]]'nde (A-09).
+
+## Kararlar (kullanıcı, 2026-11-29)
+- **İlk sürüm yalnız domino.** Loto, nərd, şahmat sonraki sürümlerde eklenir.
+- **Gezinme oyun önce:** ana menüde oyun seçilir, sonra o oyunun kendi menüsü açılır (hızlı oyun, bota karşı, masa kur, koda katıl, kurallar, oyuna özel ayarlar). "Önce arkadaşı davet et, sonra oyun seç" değil. Gerekçe: her oyunun menüsü ve kuralları kendi içinde kalır, ekranlar karmaşıklaşmaz.
+
+## Öneri: neyin uygulama geneli, neyin oyuna özel olduğu (onay bekliyor, U-04)
+| Uygulama geneli (bir kez) | Oyuna özel (her oyunun kendi menüsünde) |
+|---|---|
+| Hesap / profil (ad, avatar) | Kurallar ve masa ayarları (101 / Telefon, 2/4 kişi…) |
+| **Arkadaş listesi** | Masa kurma, koda katılma, hızlı oyun |
+| Davet bildirimi (davet hangi oyun ve masa olduğunu taşır) | Bot ve zorluk |
+| Ayarlar (dil, ses, titreşim) | İstatistik ve sıralama (oyun başına) |
+| Şikâyet / engelleme | Oyun ekranı ve öğretici analiz |
+
+Neden arkadaşlık uygulama geneli: dominoda eklediğin arkadaşı nərd gelince yeniden eklemen gerekmez. Arkadaşına giden davet "Domino 101, 4 kişi, masa ABCDE" gibi oyunu ve masayı zaten içerir; arkadaş dokununca doğrudan o oyunun masasına düşer. Böylece senin istediğin "önce oyun seç" akışı bozulmaz: arkadaş listesi yalnız kimi çağıracağını tutar, oyunu sen menüden seçmiş olursun.
+
+## Fazlar
+### Ü0 · Kararlar (şimdi)
+Açık sorular cevaplanır: U-04 hesap ve arkadaş, U-03/U-05 platform sırası, U-06 hedef tarih, U-07 ilk sürümde Telefon (365) olacak mı, U-08 dil, U-02 ad, U-01 repo yapısı, U-09 tez önceliği.
+**Bitti:** bu soruların hepsine karar yazılı (A-xx).
+
+### Ü1 · Uygulama iskeleti (domino içinde, çok oyuna hazır)
+- Ana menü: oyun kartları (Domino açık; Nərd, Şahmat, Loto "yakında").
+- Domino menüsü: bugünkü lobi buraya taşınır (hızlı oyun, bota karşı, masa kur, katıl, kurallar).
+- Arka uçta oda katmanı oyundan ayrılır: oda, koltuk, davet kodu, yeniden bağlanma, bot devralma ortak; oyun yalnız "yeni oyun, oyuncuya durum, hamle uygula, bot hamlesi" arayüzünü sağlar. Domino bu arayüze ilk takılan oyun olur. İkinci oyun gelmeden yapılırsa ucuz, sonra yapılırsa oda/davet kodu yeniden yazılır.
+**Bitti:** ana menü → domino menüsü → oyun akışı canlıda; oda katmanı domino koduna dokunmadan testli; mevcut testler ve uçtan uca testler geçer.
+
+### Ü2 · Domino ilk sürüm içeriği
+- Açık işler: otomatik 4 kişilik odada bot devralma; demo botunun tezle senkronu (T-DM6).
+- U-07 evetse Telefon (365) motoru, testi ve masada seçimi (F-07).
+- Kurallar ekranı, temel istatistik (oynanan, kazanılan), ayarlar.
+**Bitti:** kapalı testte (5 ila 10 gerçek kullanıcı) bir hafta hatasız oynanır.
+
+### Ü3 · Hesap ve arkadaşlar (uygulama geneli)
+- Giriş (U-04'e göre: misafir + telefon/Google), profil.
+- Arkadaş ekleme (kod ya da bağlantıyla), arkadaş listesi, çevrimiçi durumu, oyuna davet.
+- Veritabanı (bugün sunucu bellekte tutuyor; hesap için kalıcı kayıt gerekir).
+**Bitti:** iki telefonda iki hesap birbirini ekler, biri diğerini domino masasına davet eder, davet bildirimden açılır.
+
+### Ü4 · Yayına hazırlık
+- Telefon paketi (Capacitor, F-03): U-03/U-05'e göre önce Android.
+- Sunucu: ücretsiz Render gerçek kullanıcıyı kaldırmaz (uykuya geçer, bellek sınırlı); ücretli plan ve maliyet hesabı.
+- Hata kaydı ve izleme; gizlilik politikası; şikâyet / engelleme; mağaza sayfası, ad (U-02), simge, ekran görüntüleri.
+- Hukuk: KVKK ve Azerbaycan veri kuralları, reşit olmayan kullanıcılar (incelenmedi).
+**Bitti:** mağazada kapalı test kanalında yayında.
+
+### Ü5 · İlk sürüm: yalnız domino
+Açık yayın, kullanıcı geri bildirimi, hata düzeltme.
+
+### Ü6+ · Sonraki oyunlar (her biri aynı kalıp)
+Sıra [[01 - Vizyon]]'daki gibi: loto ve nərd, sonra şahmat. Her oyun için: kurallar kullanıcıdan ([[04 - Oyun Kuralları]]) → motor + test + mutant → bot → oyunun menüsü → oda katmanına takma → kapalı test → yayın. Loto gerçek parasız; şahmatta motor lisansı (GPL) önce incelenir.
+
+### Sonra
+Sesli sohbet (A-04, yalnız arkadaş özel odaları), öğretici maç sonu analizi ([[05 - Öğretici Analiz]]).
+
+## Sıra neden böyle
+- Ü1 önce, çünkü oda/davet katmanı şu an dominoya gömülü; ikinci oyun ya da hesap sistemi bunun üstüne kurulur.
+- Ü3 yayından önce, çünkü "arkadaşınla oyna" uygulamanın ana vaadi; davet kodu tek başına ilk sürüm için yeterli sayılırsa Ü3 yayından sonraya kayabilir (U-04).
+- Telefon paketi (Ü4) arayüz kararlı olunca; arayüz değişirken paketlemek tekrar iş çıkarır (A-03 gerekçesi).
