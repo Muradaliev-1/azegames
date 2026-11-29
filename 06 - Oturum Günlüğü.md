@@ -12,7 +12,7 @@ Yeni oturum en üste eklenir.
 - **Testler:** arka uç `tests/run.py` 20 geçti, 1 atlandı (yeni T-DM13; T-DM9, T-DM9b, T-DM9c ve yardımcılar elle çekişe uyarlandı); arayüz `vitest` 26 (yeni M-14), `tsc` temiz, uçtan uca 12/12 (E-8 artık bazar panelinden çeker, en az bir çekiş şart). Tarayıcıda telefon boyutunda elle denendi: panel açıldı, her dokunuş bir taş, ikili bitince oynanacak taş yoksa panel açık kaldı, taş gelince kapandı (6 taş, bazar 14 → 8).
 - **Mutasyon:** 57/58 (çekiş için 9 yeni mutant, hepsi yakalandı; hayatta kalan yalnız "R-12 yok", çünkü T-DM6 tez klasörü olmadan atlanıyor, bilinen durum). Eski 3 kalıp yeni koda uyarlandı.
 - **Canlıya alındı** (kullanıcı onayı, 2026-11-29): backend `6761413`, frontend `9462fd3`, vault `c09c1b7`. Canlıda telefon boyutunda 2 kişilik bot oyununda denendi: oynanacak taş kalmayınca bazar paneli açıldı (Bazar 12, pas düğmesi yok), her dokunuş bir taş getirdi (el 4 → 5 → 6 → 7 → 8, bazar 12 → 9), iki ikiliden sonra oynanacak taş gelince panel kapandı ve hamle açıldı.
-- Açık (küçük görsel): panelin arkası yarı saydam, tahta zinciri panelin altından seçiliyor; istenirse arka plan koyulaştırılır.
+- Panel arka planı opak yapıldı (kullanıcı isteği; tahta zinciri altından seçiliyordu): frontend `597cfbd`, `tsc` temiz, `vitest` 26, uçtan uca 12/12, yerelde telefon boyutunda görsel kontrol. Henüz canlıda değil (push kullanıcı onayı bekliyor).
 
 ## 2026-11-28 · F-02 oyun yaratma + arkadaş davet
 - Tasarım kullanıcıyla netleşti (A-07): 4 kişide her koltuk arkadaş ya da bot; gelen koltuğunu kendisi seçer; kurucu "Başlat"a basar, boş koltuğa yapay zekâ; 60 sn kopanın yerine bot, dönen geri alır.
