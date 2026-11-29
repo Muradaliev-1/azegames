@@ -11,9 +11,9 @@ Domino, nərd, şahmat ve lotonun tek uygulamada oynandığı, arkadaş davetli,
 
 ## Tezle ilişki (sınır)
 - Tez reposu `Muradaliev-1/domino-research` tek başına kalır, uygulama ürün ayrıntısı oraya yazılmaz (tez vault'u D-42).
-- Domino motoru (`domino/`) tezde geliştirilir ve testlenir; uygulama onu **tek yönlü kopya** olarak alır (`tools/sync_domino.py`, `DOMINO_VERSION`). Kopyada elle değişiklik yok.
+- **Motor çatallandı (A-11, 2026-11-29):** `backend/domino/` artık uygulamanın kendi motoru (kaynak: tez `f82f9c9`, `DOMINO_VERSION`). Motor değişikliği burada, testli ve mutantlı yapılır; tezden senkron yok, teze de geri yazılmaz.
 - Motoru etkileyen kurallar (ör. 2 kişilik domino) tez `03 - Kurallar.md`'ye R-xx kimlikleriyle yazılır, motorda seçenek olur; 4 kişilik davranış bit bit aynı kalır (test + mutant).
-- **Ürün öncelikli (A-10, 2026-11-29):** tezin ilk taslağı bitti; tez kodu ve sonuçlarına yine dokunulmaz, motor değişikliği kuralı (testli, tezde) U-12 cevaplanana kadar geçerli.
+- **Ürün öncelikli (A-10, 2026-11-29):** tezin ilk taslağı bitti; tez kodu ve sonuçlarına yine dokunulmaz, motor artık uygulamada (A-11).
 
 ## Çalışma ilkeleri
 1. **Uydurma kural yok.** Her oyunun kuralı kullanıcıdan alınır ([[04 - Oyun Kuralları]]); belirsiz nokta açık soru olarak yazılır.
@@ -43,7 +43,7 @@ Domino, nərd, şahmat ve lotonun tek uygulamada oynandığı, arkadaş davetli,
 - Domino sırası onaylı (A-03). 2 kişilik ana kurallar alındı: 7'şer taş + 14'lük bazar, yalnız zorunluyken çekme, ilk tur 1|1 → 2|2 → … → 6|6 → 0|0 (hiçbiri yoksa yeniden dağıtım), puanlama 4 kişilikle aynı.
 
 ## Sıradaki işler
-0. **Büyük sıra [[07 - Ürün Yol Haritası]]'nda (A-09, A-10).** Ü0 kararları alındı (A-10); kalan U-10..U-12. Sonra Ü1: ana menü + oyun menüsü, oda katmanını oyundan ayırma, 3 dil altyapısı.
+0. **Büyük sıra [[07 - Ürün Yol Haritası]]'nda (A-09, A-10).** Ü0 kararları alındı (A-10, A-11; motor çatallandı). Geliştirici hesapları Ü4'te. Sonra Ü1: ana menü + oyun menüsü, oda katmanını oyundan ayırma, 3 dil altyapısı.
 1. ~~2 kişilik kurallar (R-20..R-28) ve motor seçeneği~~ bitti (2026-11-27, tez `a0cd8b0`, 215 test, 11/11 mutant).
 2. ~~Arka uca senkron + 2 kişilik oda (yerel)~~ bitti (2026-11-27). Canlıya alındı (2026-11-27). 2 kişilik güçlü bot yapılmayacak (A-06).
 3. ~~Oyun yaratma + arkadaş davet (F-02)~~ bitti, canlıda (2026-11-29, A-07). Sonra F-03 Capacitor (A-03).

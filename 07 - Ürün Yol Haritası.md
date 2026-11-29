@@ -11,10 +11,10 @@ Bu not uygulamanın kullanıcıya açılmasına kadar olan büyük sırayı tuta
 - **Gezinme oyun önce:** ana menüde oyun seçilir, sonra o oyunun kendi menüsü açılır (hızlı oyun, bota karşı, masa kur, koda katıl, kurallar, oyuna özel ayarlar). "Önce arkadaşı davet et, sonra oyun seç" değil. Gerekçe: her oyunun menüsü ve kuralları kendi içinde kalır, ekranlar karmaşıklaşmaz.
 
 ## Ürün kararları (A-10, 2026-11-29)
-- **Hesap var**, uygulama geneli. Giriş yöntemi U-10.
-- **iOS ve Android birlikte.** Hesaplar ve derleme U-11.
+- **Hesap var**, uygulama geneli. Giriş: iOS'ta Apple, Android'de Google ile (A-11).
+- **iOS ve Android birlikte.** Geliştirici hesapları yayın aşamasında (Ü4) açılır (A-11).
 - **Hedef: olabildiğince çabuk** (rakip yalnız domino yaptı).
-- **Domino tam:** 101 (2, 3, 4 kişi; 4'te takımlı/takımsız) + Telefon (365). Kurallar büyük ölçüde alındı ([[04 - Oyun Kuralları]]); motorun sahibi U-12.
+- **Domino tam:** 101 (2, 3, 4 kişi; 4'te takımlı/takımsız) + Telefon (365). Kurallar büyük ölçüde alındı ([[04 - Oyun Kuralları]]); **motor uygulamaya çatallandı** (A-11), yeni kurallar burada yazılır.
 - **Üç dil:** Azərbaycanca, Türkçe, Rusça.
 - **Ürün öncelikli** (tezin ilk taslağı bitti).
 
@@ -31,8 +31,7 @@ Neden arkadaşlık uygulama geneli: dominoda eklediğin arkadaşı nərd gelince
 
 ## Fazlar
 ### Ü0 · Kararlar (şimdi)
-U-04..U-09 cevaplandı (A-10). Kalan: U-10 giriş yöntemi, U-11 geliştirici hesapları, U-12 motorun sahibi, U-02 ad, U-01 repo yapısı.
-**Bitti:** kalan sorulara karar yazılı. U-02 ve U-11 Ü4'e kadar bekleyebilir; U-12 Ü2'den, U-10 Ü3'ten önce gerekir.
+**Bitti (2026-11-29):** U-04..U-12 cevaplandı (A-10, A-11), motor çatallandı. Ü4'e kadar bekleyebilenler: U-02 ad, U-01 repo yapısı, geliştirici hesapları; U-13 (hesap birleştirme) Ü3'te.
 
 ### Ü1 · Uygulama iskeleti (domino içinde, çok oyuna hazır)
 - Ana menü: oyun kartları (Domino açık; Nərd, Şahmat, Loto "yakında").
@@ -48,7 +47,7 @@ U-04..U-09 cevaplandı (A-10). Kalan: U-10 giriş yöntemi, U-11 geliştirici he
 **Bitti:** kapalı testte (5 ila 10 gerçek kullanıcı) bir hafta hatasız oynanır.
 
 ### Ü3 · Hesap ve arkadaşlar (uygulama geneli)
-- Giriş (U-04'e göre: misafir + telefon/Google), profil.
+- Giriş: iOS'ta Apple, Android'de Google (A-11); misafir ve iki platformda aynı hesap U-13. Profil.
 - Arkadaş ekleme (kod ya da bağlantıyla), arkadaş listesi, çevrimiçi durumu, oyuna davet.
 - Veritabanı (bugün sunucu bellekte tutuyor; hesap için kalıcı kayıt gerekir).
 **Bitti:** iki telefonda iki hesap birbirini ekler, biri diğerini domino masasına davet eder, davet bildirimden açılır.

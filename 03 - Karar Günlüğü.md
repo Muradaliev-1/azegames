@@ -5,6 +5,13 @@ tags: [az-oyunlari, karar]
 
 Yeni karar en üste eklenir. Biçim: ID · tarih · karar · gerekçe · geri alınabilir mi.
 
+## A-11 · 2026-11-29 · Giriş telefonun kendi hesabıyla; geliştirici hesapları yayında; motor uygulamaya çatallandı
+Kullanıcı cevapları (2026-11-29, U-10..U-12):
+1. **Giriş:** telefon numarasıyla değil; uygulamalarda alışılmış yol: iOS'ta Apple ile giriş, Android'de Google ile giriş. Ayrıntı (misafir, iki platformda aynı hesap) Ü3'te, U-13.
+2. **Geliştirici hesapları** (Apple, Google Play) şimdi yok; uygulama bitince, yayın aşamasında (Ü4) açılır. O zamana kadar web ve yerel testle ilerlenir.
+3. **Motor çatallandı:** tezin bitmesini beklemeden ve teze dokunmadan uygulama kendi motorunu tutar. Uygulama (Claude, 2026-11-29): son kez tez `f82f9c9`'den kopyalandı (`DOMINO_VERSION` artık "çatallanma kaynağı"), `tools/sync_domino.py` ve T-DM6 (kaynakla birebir) kaldırıldı; tezin motor testleri (`test_round`, `test_match`, `test_invariants`, `test_belief`, `test_info`, `test_record`, `test_agents`, `test_oracle`, `test_search`, `test_weighted`, `test_two_player`) `backend/tests/`'e kopyalandı (tez araçlarına bağlı 5 kayıt testi hariç), `tests/run.py` artık uygulama + motor testlerini koşar (`--only demo|engine`). Bundan sonra motor değişikliği uygulama reposunda, testli ve mutantlı yapılır; tez reposu kendi işini ayrı yürütür, iki taraf birbirini beklemez.
+Geri alınabilir: evet (tezden yeniden kopyalanabilir).
+
 ## A-10 · 2026-11-29 · Ürün kararları: hesap, iOS + Android, en kısa süre, domino tam, 3 dil, ürün öncelikli
 Kullanıcı cevapları (2026-11-29, U-04..U-09):
 1. **Hesap olacak**, uygulama geneli (hesap, profil, arkadaş listesi tek; sonraki oyunlarda kolaylık). Kurallar, masa, bot, istatistik oyuna özel. Giriş yöntemi: U-10.
@@ -49,6 +56,5 @@ Kullanıcı kararları (2026-11-26): (1) Tek uygulama; içinden domino, nərd, �
 - **U-02** Uygulama adı (mağaza adı) ne olacak?
 - **U-03** Capacitor paketinde önce Android mi, iOS mu? (iOS için Apple geliştirici hesabı ve Mac gerekir; doğrulanacak.)
 - ~~U-04, U-05, U-06, U-07, U-08, U-09~~ cevaplandı (A-10, 2026-11-29).
-- **U-10** Giriş yöntemi: öneri misafir (hemen oyna) + Google + Apple. iOS'ta başka bir sosyal girişle birlikte Apple ile giriş istenebilir (App Store kuralı, doğrulanacak). Telefon numarasıyla giriş SMS maliyeti getirir.
-- **U-11** iOS için Apple geliştirici hesabı (yıllık ücret) ve derleme için Mac ya da bulut derleme servisi; Google Play geliştirici hesabı. Kullanıcıda hangileri var? (Ücretler ve koşullar doğrulanacak.)
-- **U-12** Tez neredeyse bitti; domino motorunun sahibi değişiyor mu? Yeni kurallar (3 kişilik, takımsız 4 kişilik, Telefon) tez reposunda mı (R-xx, test + mutant, sonra kopya), yoksa motor artık uygulamaya mı taşınır?
+- ~~U-10, U-11, U-12~~ cevaplandı (A-11, 2026-11-29).
+- **U-13** Aynı kişi iPhone'da Apple, Android'de Google ile girerse iki ayrı hesap olur. Hesap birleştirme (ikisini bağlama) ilk sürümde gerekli mi? Ü3'te karar.

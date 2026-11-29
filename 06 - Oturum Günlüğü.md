@@ -10,6 +10,8 @@ Yeni oturum en üste eklenir.
 - Yeni not [[07 - Ürün Yol Haritası]]: Ü0 kararlar, Ü1 uygulama iskeleti (ana menü, oda katmanını oyundan ayırma), Ü2 domino içeriği, Ü3 hesap ve arkadaşlar, Ü4 yayına hazırlık, Ü5 ilk sürüm, Ü6+ sonraki oyunlar.
 - Öneri (onay bekliyor): hesap ve arkadaş listesi uygulama geneli, kurallar/masa/bot/istatistik oyuna özel. Yeni açık sorular U-04..U-09.
 - Kullanıcı cevapları (A-10): hesap var (uygulama geneli, öneri onaylandı); iOS + Android birlikte; olabildiğince çabuk; ilk sürümde domino tam (101 2/3/4 kişi, takımlı/takımsız, Telefon); 3 dil (AZ, TR, RU); ürün öncelikli (tezin ilk taslağı bitti, tez vault'una bakıldı). Kalan: U-10 giriş yöntemi, U-11 geliştirici hesapları, U-12 motorun sahibi.
+- Kullanıcı cevapları (A-11): giriş telefonun alışılmış yoluyla (iOS Apple, Android Google); geliştirici hesapları yayın aşamasında; **motor uygulamaya çatallansın**.
+- **Motor çatallandı:** son kopya tez `f82f9c9` (motorda `engine.py` `a0cd8b0`'dan beri aynı; değişen yalnız `agents.py`, `dmc.py`, `features.py`, `search.py`: E-08/E-09 ablation seçenekleri, varsayılanlar aynı). `tools/sync_domino.py` ve T-DM6 kalktı; tezin 11 motor test modülü `backend/tests/`'e kopyalandı (tez araçlarına bağlı 5 kayıt testi hariç). `tests/run.py` uygulama + motor: **147 geçti, 0 atlandı** (161 sn; tez klasörü artık gerekmiyor). Mutasyon aracı uygulama mutantlarını yalnız uygulama testleriyle, motor mutantını motor + uygulama testleriyle koşar. Tam mutasyon: **58/58 yakalandı** (R-12 mutantı artık motor testleriyle).
 
 ## 2026-11-29 · Bazardan elle çekiş (A-08)
 - Kullanıcı isteği: 2 kişilikte bazar kendiliğinden çekilmesin; oynanacak taş yoksa önüne bazar paneli gelsin, kapalı taşlara dokunarak tek tek çeksin.
