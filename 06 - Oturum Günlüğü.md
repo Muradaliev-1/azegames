@@ -9,6 +9,7 @@ Yeni oturum en üste eklenir.
 - Kullanıcı kararları: ilk sürüm yalnız domino; gezinme oyun önce (ana menü → oyunun kendi menüsü).
 - Yeni not [[07 - Ürün Yol Haritası]]: Ü0 kararlar, Ü1 uygulama iskeleti (ana menü, oda katmanını oyundan ayırma), Ü2 domino içeriği, Ü3 hesap ve arkadaşlar, Ü4 yayına hazırlık, Ü5 ilk sürüm, Ü6+ sonraki oyunlar.
 - Öneri (onay bekliyor): hesap ve arkadaş listesi uygulama geneli, kurallar/masa/bot/istatistik oyuna özel. Yeni açık sorular U-04..U-09.
+- Kullanıcı cevapları (A-10): hesap var (uygulama geneli, öneri onaylandı); iOS + Android birlikte; olabildiğince çabuk; ilk sürümde domino tam (101 2/3/4 kişi, takımlı/takımsız, Telefon); 3 dil (AZ, TR, RU); ürün öncelikli (tezin ilk taslağı bitti, tez vault'una bakıldı). Kalan: U-10 giriş yöntemi, U-11 geliştirici hesapları, U-12 motorun sahibi.
 
 ## 2026-11-29 · Bazardan elle çekiş (A-08)
 - Kullanıcı isteği: 2 kişilikte bazar kendiliğinden çekilmesin; oynanacak taş yoksa önüne bazar paneli gelsin, kapalı taşlara dokunarak tek tek çeksin.

@@ -5,6 +5,16 @@ tags: [az-oyunlari, karar]
 
 Yeni karar en üste eklenir. Biçim: ID · tarih · karar · gerekçe · geri alınabilir mi.
 
+## A-10 · 2026-11-29 · Ürün kararları: hesap, iOS + Android, en kısa süre, domino tam, 3 dil, ürün öncelikli
+Kullanıcı cevapları (2026-11-29, U-04..U-09):
+1. **Hesap olacak**, uygulama geneli (hesap, profil, arkadaş listesi tek; sonraki oyunlarda kolaylık). Kurallar, masa, bot, istatistik oyuna özel. Giriş yöntemi: U-10.
+2. **iOS ve Android birlikte** yayınlanır (U-03, U-05 kapandı). Hesaplar ve derleme: U-11.
+3. **Hedef: olabildiğince çabuk.** Gerekçe: aynı fikri başkası yalnız domino olarak yaptı, hızlı geçmek gerek.
+4. **İlk sürümde domino tam:** 101 (2, 3, 4 kişi; 4'te takımlı ve takımsız) ve Telefon (365); masayı kuran seçer (A-05). Motorun sahibi: U-12.
+5. **Üç dil:** Azərbaycanca, Türkçe, Rusça.
+6. **Ürün öncelikli:** tezin bütün bölümlerinin ilk taslağı bitti (tez vault'u, 2026-11-29); kalan tez işi kullanıcı okuması ve küçük düzeltmeler. "Tez öncelikli" ilkesi kalktı; tez kodu ve sonuçlarına yine dokunulmaz.
+Geri alınabilir: evet.
+
 ## A-09 · 2026-11-29 · İlk sürüm yalnız domino; gezinme oyun önce
 Kullanıcı kararları (2026-11-29): (1) İlk sürüm yalnız dominoyla yayınlanır; loto, nərd, şahmat sonra. (2) Ana menüde önce oyun seçilir, sonra oyunun kendi menüsü (masa kur, katıl, kurallar, ayarlar) açılır; "önce arkadaş davet, sonra oyun seç" değil, her oyunun menüsü ve kuralları kendi içinde kalsın. Büyük sıra [[07 - Ürün Yol Haritası]]'nda (Ü0..Ü6). Arkadaş listesinin uygulama geneli olması öneri, onay bekliyor (U-04). Geri alınabilir: evet.
 
@@ -38,9 +48,7 @@ Kullanıcı kararları (2026-11-26): (1) Tek uygulama; içinden domino, nərd, �
 - **U-01** Mevcut demo repoları (backend, frontend) yeni uygulama reposuna taşınacak mı (tek repo / ayrı repolar), Render/Vercel bağlantıları ne olacak? Şimdilik dokunulmuyor.
 - **U-02** Uygulama adı (mağaza adı) ne olacak?
 - **U-03** Capacitor paketinde önce Android mi, iOS mu? (iOS için Apple geliştirici hesabı ve Mac gerekir; doğrulanacak.)
-- **U-04** Hesap ve arkadaşlık: giriş nasıl (misafir / telefon / Google)? Öneri: hesap, profil ve arkadaş listesi uygulama geneli; kurallar, masa, bot ve istatistik oyuna özel ([[07 - Ürün Yol Haritası]]). İlk sürümde hesap şart mı, yoksa davet kodu yeter mi?
-- **U-05** Platform sırası: önce web + Android mi, mağazalar (Android ve iOS) birlikte mi? (U-03 ile birlikte.)
-- **U-06** İlk sürüm için hedef tarih.
-- **U-07** İlk sürümde domino Telefon (365) olacak mı, yoksa yalnız 101 mi?
-- **U-08** Uygulama dili/dilleri (Azərbaycanca, Türkçe, Rusça?).
-- **U-09** "Tez öncelikli" ilkesi ürün yayını için değişiyor mu?
+- ~~U-04, U-05, U-06, U-07, U-08, U-09~~ cevaplandı (A-10, 2026-11-29).
+- **U-10** Giriş yöntemi: öneri misafir (hemen oyna) + Google + Apple. iOS'ta başka bir sosyal girişle birlikte Apple ile giriş istenebilir (App Store kuralı, doğrulanacak). Telefon numarasıyla giriş SMS maliyeti getirir.
+- **U-11** iOS için Apple geliştirici hesabı (yıllık ücret) ve derleme için Mac ya da bulut derleme servisi; Google Play geliştirici hesabı. Kullanıcıda hangileri var? (Ücretler ve koşullar doğrulanacak.)
+- **U-12** Tez neredeyse bitti; domino motorunun sahibi değişiyor mu? Yeni kurallar (3 kişilik, takımsız 4 kişilik, Telefon) tez reposunda mı (R-xx, test + mutant, sonra kopya), yoksa motor artık uygulamaya mı taşınır?

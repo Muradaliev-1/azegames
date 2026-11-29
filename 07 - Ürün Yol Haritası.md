@@ -10,7 +10,15 @@ Bu not uygulamanın kullanıcıya açılmasına kadar olan büyük sırayı tuta
 - **İlk sürüm yalnız domino.** Loto, nərd, şahmat sonraki sürümlerde eklenir.
 - **Gezinme oyun önce:** ana menüde oyun seçilir, sonra o oyunun kendi menüsü açılır (hızlı oyun, bota karşı, masa kur, koda katıl, kurallar, oyuna özel ayarlar). "Önce arkadaşı davet et, sonra oyun seç" değil. Gerekçe: her oyunun menüsü ve kuralları kendi içinde kalır, ekranlar karmaşıklaşmaz.
 
-## Öneri: neyin uygulama geneli, neyin oyuna özel olduğu (onay bekliyor, U-04)
+## Ürün kararları (A-10, 2026-11-29)
+- **Hesap var**, uygulama geneli. Giriş yöntemi U-10.
+- **iOS ve Android birlikte.** Hesaplar ve derleme U-11.
+- **Hedef: olabildiğince çabuk** (rakip yalnız domino yaptı).
+- **Domino tam:** 101 (2, 3, 4 kişi; 4'te takımlı/takımsız) + Telefon (365). Kurallar büyük ölçüde alındı ([[04 - Oyun Kuralları]]); motorun sahibi U-12.
+- **Üç dil:** Azərbaycanca, Türkçe, Rusça.
+- **Ürün öncelikli** (tezin ilk taslağı bitti).
+
+## Neyin uygulama geneli, neyin oyuna özel olduğu (onaylandı, A-10)
 | Uygulama geneli (bir kez) | Oyuna özel (her oyunun kendi menüsünde) |
 |---|---|
 | Hesap / profil (ad, avatar) | Kurallar ve masa ayarları (101 / Telefon, 2/4 kişi…) |
@@ -23,18 +31,19 @@ Neden arkadaşlık uygulama geneli: dominoda eklediğin arkadaşı nərd gelince
 
 ## Fazlar
 ### Ü0 · Kararlar (şimdi)
-Açık sorular cevaplanır: U-04 hesap ve arkadaş, U-03/U-05 platform sırası, U-06 hedef tarih, U-07 ilk sürümde Telefon (365) olacak mı, U-08 dil, U-02 ad, U-01 repo yapısı, U-09 tez önceliği.
-**Bitti:** bu soruların hepsine karar yazılı (A-xx).
+U-04..U-09 cevaplandı (A-10). Kalan: U-10 giriş yöntemi, U-11 geliştirici hesapları, U-12 motorun sahibi, U-02 ad, U-01 repo yapısı.
+**Bitti:** kalan sorulara karar yazılı. U-02 ve U-11 Ü4'e kadar bekleyebilir; U-12 Ü2'den, U-10 Ü3'ten önce gerekir.
 
 ### Ü1 · Uygulama iskeleti (domino içinde, çok oyuna hazır)
 - Ana menü: oyun kartları (Domino açık; Nərd, Şahmat, Loto "yakında").
 - Domino menüsü: bugünkü lobi buraya taşınır (hızlı oyun, bota karşı, masa kur, katıl, kurallar).
+- **Üç dil altyapısı** (Azərbaycanca, Türkçe, Rusça): bütün metinler tek dil dosyasından; erken yapılırsa ucuz, sonra her ekranda tek tek aranır.
 - Arka uçta oda katmanı oyundan ayrılır: oda, koltuk, davet kodu, yeniden bağlanma, bot devralma ortak; oyun yalnız "yeni oyun, oyuncuya durum, hamle uygula, bot hamlesi" arayüzünü sağlar. Domino bu arayüze ilk takılan oyun olur. İkinci oyun gelmeden yapılırsa ucuz, sonra yapılırsa oda/davet kodu yeniden yazılır.
 **Bitti:** ana menü → domino menüsü → oyun akışı canlıda; oda katmanı domino koduna dokunmadan testli; mevcut testler ve uçtan uca testler geçer.
 
 ### Ü2 · Domino ilk sürüm içeriği
 - Açık işler: otomatik 4 kişilik odada bot devralma; demo botunun tezle senkronu (T-DM6).
-- U-07 evetse Telefon (365) motoru, testi ve masada seçimi (F-07).
+- **Domino tam (A-10):** 101'in 3 kişilik ve takımsız 4 kişilik modları (F-08) ve Telefon (365) (F-07): motor + test + mutant, masa kurma ekranında açılır. Her ayarda bot oynar (gücü ölçülmeden "güçlü" denmez).
 - Kurallar ekranı, temel istatistik (oynanan, kazanılan), ayarlar.
 **Bitti:** kapalı testte (5 ila 10 gerçek kullanıcı) bir hafta hatasız oynanır.
 
@@ -45,7 +54,7 @@ Açık sorular cevaplanır: U-04 hesap ve arkadaş, U-03/U-05 platform sırası,
 **Bitti:** iki telefonda iki hesap birbirini ekler, biri diğerini domino masasına davet eder, davet bildirimden açılır.
 
 ### Ü4 · Yayına hazırlık
-- Telefon paketi (Capacitor, F-03): U-03/U-05'e göre önce Android.
+- Telefon paketi (Capacitor, F-03): **iOS ve Android birlikte** (A-10).
 - Sunucu: ücretsiz Render gerçek kullanıcıyı kaldırmaz (uykuya geçer, bellek sınırlı); ücretli plan ve maliyet hesabı.
 - Hata kaydı ve izleme; gizlilik politikası; şikâyet / engelleme; mağaza sayfası, ad (U-02), simge, ekran görüntüleri.
 - Hukuk: KVKK ve Azerbaycan veri kuralları, reşit olmayan kullanıcılar (incelenmedi).
@@ -59,6 +68,11 @@ Sıra [[01 - Vizyon]]'daki gibi: loto ve nərd, sonra şahmat. Her oyun için: k
 
 ### Sonra
 Sesli sohbet (A-04, yalnız arkadaş özel odaları), öğretici maç sonu analizi ([[05 - Öğretici Analiz]]).
+
+## Hız için paralel yürüyebilecekler
+Hedef "olabildiğince çabuk" olduğu için birbirine dokunmayan işler aynı anda yürüyebilir:
+- Ü1 arayüz (ana menü, dil altyapısı) ile Ü2 motor işleri (3 kişilik, takımsız, Telefon) farklı dosyalarda.
+- Ü4'ün kod dışı işleri (geliştirici hesapları, gizlilik politikası, mağaza metni, ad) kullanıcı tarafında şimdiden başlayabilir.
 
 ## Sıra neden böyle
 - Ü1 önce, çünkü oda/davet katmanı şu an dominoya gömülü; ikinci oyun ya da hesap sistemi bunun üstüne kurulur.
