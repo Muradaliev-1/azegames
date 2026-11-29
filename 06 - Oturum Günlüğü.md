@@ -9,7 +9,7 @@ Yeni oturum en üste eklenir.
 - Kullanıcı sordu: eğitilmiş ajan uygulamada var mı? Yoktu (kodu çatallamayla geldi, ağırlıkları gelmemişti; canlı bot `ismcts-rand@200`, 2 kişide `greedy`). "Evet, ekle".
 - Backend: `models/E-04r_l1.npz` (tezden kopya), `game.LEVELS` (kolay/orta/zor/usta), `level_bot`; özel masa `create=4&level=...`, lobi mesajında `level`; `requirements.txt`'e `numpy` (DMC ağı numpy ile çalışır). Frontend: "Masa kur"da "Yapay zekâ" seçimi (2 kişide kapalı), masa ekranında "Yapay zekâ: Orta".
 - Hız (bu bilgisayar, 10 tur): kolay ~0, orta 0,50, zor 25,5, usta 63,4 ms/karar.
-- **Testler:** backend uygulama testleri 22 geçti (yeni T-DM14 seviye eşlemesi + her seviye tam tur, T-DM14b WebSocket özel masa `level=orta` kayıtta DMC); tsc temiz, vitest 26, e2e 12/12 (E-9'a seviye seçimi eklendi). Mutasyon: **62/62 yakalandı** (4 yeni seviye mutantı dahil). Yerel önizlemede masa Orta ile kuruldu, üç bot koltukla oyun başladı.
+- **Testler:** backend uygulama testleri 22 geçti (yeni T-DM14 seviye eşlemesi + her seviye tam tur, T-DM14b WebSocket özel masa `level=orta` kayıtta DMC); tsc temiz, vitest 26, e2e 12/12 (E-9'a seviye seçimi eklendi). Mutasyon: **62/62 yakalandı** (4 yeni seviye mutantı dahil). Yerel önizlemede masa Orta ile kuruldu, üç bot koltukla oyun başladı. **Canlıda** (kullanıcı onayıyla push: backend `02b3715`, frontend `d0d4cd2`): Usta seviyeli masa açıldı, tur sonuna kadar oynandı; Render sunucusunda bot gecikmesi fark edilmedi.
 
 ## 2026-11-29 · Ürün yol haritası (A-09)
 - Kullanıcı kararları: ilk sürüm yalnız domino; gezinme oyun önce (ana menü → oyunun kendi menüsü).
