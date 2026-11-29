@@ -31,7 +31,7 @@ Domino, nərd, şahmat ve lotonun tek uygulamada oynandığı, arkadaş davetli,
 | K-<oyun>-xx | Oyun kuralı (dominonun motor kuralları tezde R-xx) | [[04 - Oyun Kuralları]] |
 
 ## Durum (2026-11-28)
-- F-02 (oyun yaratma + arkadaş davet, A-07) **canlıda** (2026-11-29, backend `ee13654`, frontend `4deaacf`): masa kur (2/4 kişi), davet kodu + `?oda=` bağlantısı, koltuk seçimi, boş koltuğa bot, kopanın yerine bot; F-06'nın ekran yeri hazır (yalnız 101 2/4 açık). Açık: T-DM6 için demo botunun tezle senkronu (D-46 bitince), otomatik 4 kişilik odada bot devralma.
+- F-02 (oyun yaratma + arkadaş davet, A-07) **canlıda** (2026-11-29, backend `ee13654`, frontend `4deaacf`): masa kur (2/4 kişi), davet kodu + `?oda=` bağlantısı, koltuk seçimi, boş koltuğa bot, kopanın yerine bot; F-06'nın ekran yeri hazır (yalnız 101 2/4 açık). 2 kişilikte bazardan elle, tek tek çekiş (A-08) de canlıda (2026-11-29, backend `6761413`, frontend `9462fd3`). Açık: T-DM6 için demo botunun tezle senkronu (D-46 bitince), otomatik 4 kişilik odada bot devralma.
 - F-01: 2 kişilik 101 motoru tez reposunda hazır (`Round2`/`Match2`); **canlıda** (2026-11-27, kullanıcı onayıyla: backend `c02e31a` Render, frontend `88668b0` Vercel; bota karşı, `?mode=2`, bot şimdilik `greedy`).
 - Vault açıldı (iskelet). Uygulama kodu henüz yok; mevcut domino demosu ayrı repolarda canlıda:
   - backend `C:\Users\murad\Downloads\DominoAI\backend` → `Muradaliev-1/domino-ai-backend` → Render (FastAPI + WebSocket, bot `ismcts-rand@200`)
