@@ -5,6 +5,12 @@ tags: [az-oyunlari, gunluk]
 
 Yeni oturum en üste eklenir.
 
+## 2026-11-29 · Bazardan elle çekiş (A-08)
+- Kullanıcı isteği: 2 kişilikte bazar kendiliğinden çekilmesin; oynanacak taş yoksa önüne bazar paneli gelsin, kapalı taşlara dokunarak tek tek çeksin.
+- **Arka uç:** `DemoGame.pending` (insanın bekleyen çekişi, bazar sırasıyla), `draw_one`, `must_draw`, `visible_hand`; durumda `must_draw`, el ve el sayısı bekleyen taşlar hariç, bazar sayısı onlar dahil; bekleyen varken hamle reddedilir. Yeni istemci mesajı `draw`, her dokunuşta `drew` (count 1) yayını. Devralmada bekleyeni bot tamamlar. Motor değişmedi.
+- **Arayüz:** `.bazar` paneli (başlık, kalan sayı, kapalı taşlar); dokunulan taş kalkar, yeni taş o noktadan ele uçar; panel açıkken pas düğmesi ve ipucu yok; kendi çekişimde bildirim yok, rakibin çekişi toplanarak bildirilir.
+- **Testler:** arka uç `tests/run.py` 20 geçti, 1 atlandı (yeni T-DM13; T-DM9, T-DM9b, T-DM9c ve yardımcılar elle çekişe uyarlandı); arayüz `vitest` 26 (yeni M-14), `tsc` temiz, uçtan uca 12/12 (E-8 artık bazar panelinden çeker, en az bir çekiş şart). Tarayıcıda telefon boyutunda elle denendi: panel açıldı, her dokunuş bir taş, ikili bitince oynanacak taş yoksa panel açık kaldı, taş gelince kapandı (6 taş, bazar 14 → 8).
+
 ## 2026-11-28 · F-02 oyun yaratma + arkadaş davet
 - Tasarım kullanıcıyla netleşti (A-07): 4 kişide her koltuk arkadaş ya da bot; gelen koltuğunu kendisi seçer; kurucu "Başlat"a basar, boş koltuğa yapay zekâ; 60 sn kopanın yerine bot, dönen geri alır.
 - **Arka uç** (`backend`, yerel, commit yok): `ws/{ad}?create=2|4` masa kurar (5 karakterli kod), `?code=KOD` katılır (önce partner koltuğu); lobi mesajı `lobby`; istemci mesajları `seat`, `bot` (yalnız kurucu, boş koltuk), `start` (yalnız kurucu), `leave`. Girilemeyince `error` + `fatal` + `reason` (`no_room`, `full`, `started`), bağlantı 4001 ile kapanır. `DemoGame(human_seats=...)`, `take_over`/`release`; durumda `seat_names`, `bot_seats`; kayıtta `human_seats` gerçek koltuklar, yeni `bot_takeover`. `same_player` koltuk bazlı (yalnız aynı takım). Otomatik eşleşme değişmedi.

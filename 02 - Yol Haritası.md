@@ -15,7 +15,7 @@ Sıra kullanıcı tarafından onaylandı (2026-11-26, A-03).
 
 | # | Özellik | Bağımlılık | Not |
 |---|---|---|---|
-| F-01 | **2 kişilik domino** | Kurallar (kullanıcıdan), tezde R-xx + motor seçeneği + test + mutant | **Motor bitti (2026-11-27, tez `a0cd8b0`); canlıda bota karşı oynanıyor** (2026-11-27; bot `greedy`). Güçlü 2 kişilik bot yapılmayacak (A-06). Kalan: iki insanlı oda (F-02) |
+| F-01 | **2 kişilik domino** | Kurallar (kullanıcıdan), tezde R-xx + motor seçeneği + test + mutant | **Motor bitti (2026-11-27, tez `a0cd8b0`); canlıda bota karşı oynanıyor** (2026-11-27; bot `greedy`). Güçlü 2 kişilik bot yapılmayacak (A-06). Kalan: iki insanlı oda (F-02). Bazardan elle, tek tek çekiş (A-08, 2026-11-29) |
 | F-02 | **Oyun yaratma + arkadaş davet** | Backend oda modeli | **Bitti, canlıda (2026-11-29, A-07):** masa kur (2/4 kişi), 5 harfli kod + `?oda=` bağlantısı, koltuk seçimi, kurucu boş koltuğu bota verir ve başlatır, kopanın yerine bot. Backend `ee13654`, frontend `4deaacf` |
 | F-03 | **Telefon uygulaması (Capacitor)** | Arayüz kararlı olmalı | Aynı TypeScript kodu (tez D-32); Android önce mi, iOS mu: U-03 |
 | F-05 | **Sesli sohbet (sonra)** | F-02 odalar + davet | Yalnız arkadaş özel odalarında; WebRTC; ayrıntı A-04, [[01 - Vizyon]] |
