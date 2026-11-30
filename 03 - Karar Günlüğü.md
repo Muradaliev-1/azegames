@@ -11,7 +11,7 @@ Kullanıcı: "Evet, ekle" (eğitilmiş ajan insanlara karşı oynasın). Uygulam
 - **Orta** `dmc:models/E-04r_l1.npz`: tezin Faz 5 eğitilmiş ajanı (DMC, ağırlıklar tez `results/models/E-04r_l1.npz`'den kopya), ~0,5 ms/karar
 - **Zor** `ismcts-rand@200` (değişmedi, otomatik 4 kişilik oda da bunu kullanır), ~25 ms/karar
 - **Usta** `hyb-rand@200:c=1.0:lam=0.5` + aynı ağ: tezin E-06 melezi, ~63 ms/karar (bu bilgisayarda; Render'da daha yavaş olabilir)
-Tezdeki ölçümler (tez 07, 4 kişilik L2 maç kazanma, `ismcts-rand@200:c=1.0`'a karşı): DMC E-04r_l1 %47,7 (yani Orta ile Zor güçte yakın, Orta'nın asıl farkı hız), melez aynı iterasyonda %55,3. Uygulamadaki Zor'da `c` varsayılan, tezin c = 1,0 ayarı değil: Zor'un tam gücü ölçülmedi. 2 kişide seviye yok (bot `greedy`): ağ ve arama 4 kişilik oyunla eğitildi/ölçüldü. Otomatik "Oyna (4 kişi)" odası şimdilik Zor.
+Tezdeki ölçümler (tez 07, 4 kişilik L2 maç kazanma, `ismcts-rand@200:c=1.0`'a karşı): DMC E-04r_l1 %47,7 (yani Orta ile Zor güçte yakın, Orta'nın asıl farkı hız), melez aynı iterasyonda %55,3. Uygulamadaki Zor'da `c` varsayılan, tezin c = 1,0 ayarı değil: Zor'un tam gücü ölçülmedi. 2 kişide seviye yok (bot `greedy`): ağ ve arama 4 kişilik oyunla eğitildi/ölçüldü. Otomatik "Oyna (4 kişi)" odası şimdilik Zor (2026-11-30 ek: otomatik odada da seviye seçilir; aynı seviyeyi seçen iki kişi eşleşir, farklı seviye ayrı bekler. Seçim tarayıcıda hatırlanır).
 Geri alınabilir: evet.
 
 ## A-11 · 2026-11-29 · Giriş telefonun kendi hesabıyla; geliştirici hesapları yayında; motor uygulamaya çatallandı

@@ -5,6 +5,13 @@ tags: [az-oyunlari, gunluk]
 
 Yeni oturum en üste eklenir.
 
+## 2026-11-30 · Otomatik 4 kişilik odada seviye (A-12 ek)
+- Kullanıcı: "önerdiğin sırayla gidelim"; sıra 1: "Oyna (4 kişi)" odasında seviye.
+- Karar (Claude): seviyeye göre ayrı bekleme kuyruğu (aynı seviyeyi seçen iki kişi eşleşir). Kurucunun seviyesini dayatmak yerine bu seçildi: ikinci gelen istemediği seviyeye düşmez. Bedeli: oyuncu azken farklı seviye seçenler birbirini bulamaz; bekleme ekranında seviye yazılı.
+- Backend: `waiting_room` → `waiting_rooms` (seviye → oda), `unwait`; otomatik oda `?level=`; `joined` mesajında `level`; `/rooms`'ta `waiting_levels`. Seviyesiz gelen varsayılan (zor) kuyruğuna girer, botu sunucu varsayılanı.
+- Frontend: ana kartta "Yapay zekâ" seçimi (Oyna düğmesinin üstünde, masa kur ile aynı seçim, `localStorage`'da hatırlanır); bekleme ekranında "Yapay zekâ: Orta". Telefon yatayda kart uzadığı için ekranlar kaydırılabilir yapıldı (kart sığarsa ortada).
+- **Testler:** backend uygulama 23 geçti (yeni T-DM15: farklı seviye eşleşmez, aynı eşleşir, vazgeçen kuyruktan düşer, kayıtta DMC). Mutasyon: **65/65 yakalandı** (3 yeni otomatik oda mutantı dahil). tsc temiz, vitest 26, e2e 13/13 (yeni E-11). İlk e2e koşusunda E-6 telefon yatay düştü (Oyna düğmesi ekran dışında), kaydırma düzeltmesiyle geçti.
+
 ## 2026-11-29 · Yapay zekâ seviyeleri (A-12)
 - Kullanıcı sordu: eğitilmiş ajan uygulamada var mı? Yoktu (kodu çatallamayla geldi, ağırlıkları gelmemişti; canlı bot `ismcts-rand@200`, 2 kişide `greedy`). "Evet, ekle".
 - Backend: `models/E-04r_l1.npz` (tezden kopya), `game.LEVELS` (kolay/orta/zor/usta), `level_bot`; özel masa `create=4&level=...`, lobi mesajında `level`; `requirements.txt`'e `numpy` (DMC ağı numpy ile çalışır). Frontend: "Masa kur"da "Yapay zekâ" seçimi (2 kişide kapalı), masa ekranında "Yapay zekâ: Orta".
