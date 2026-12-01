@@ -11,6 +11,7 @@ Yeni oturum en üste eklenir.
 - Backend: `waiting_room` → `waiting_rooms` (seviye → oda), `unwait`; otomatik oda `?level=`; `joined` mesajında `level`; `/rooms`'ta `waiting_levels`. Seviyesiz gelen varsayılan (zor) kuyruğuna girer, botu sunucu varsayılanı.
 - Frontend: ana kartta "Yapay zekâ" seçimi (Oyna düğmesinin üstünde, masa kur ile aynı seçim, `localStorage`'da hatırlanır); bekleme ekranında "Yapay zekâ: Orta". Telefon yatayda kart uzadığı için ekranlar kaydırılabilir yapıldı (kart sığarsa ortada).
 - **Testler:** backend uygulama 23 geçti (yeni T-DM15: farklı seviye eşleşmez, aynı eşleşir, vazgeçen kuyruktan düşer, kayıtta DMC). Mutasyon: **65/65 yakalandı** (3 yeni otomatik oda mutantı dahil). tsc temiz, vitest 26, e2e 13/13 (yeni E-11). İlk e2e koşusunda E-6 telefon yatay düştü (Oyna düğmesi ekran dışında), kaydırma düzeltmesiyle geçti.
+- **Canlıda** (2026-12-01, kullanıcı onayıyla push: backend `0b0aaf8`, frontend `6635173`): iki sekmeyle denendi. A Orta seçip bekledi; B Usta seçince ayrı bekledi (`/rooms` `waiting_levels` = orta, usta), B vazgeçip Orta seçince A ile eşleşti. Oyun Orta botlarıyla başladı, tur 17 sn'de bitti. Seçim tarayıcıda hatırlandı. İki sekme de çıktı, bekleme kuyruğu boş.
 
 ## 2026-11-29 · Yapay zekâ seviyeleri (A-12)
 - Kullanıcı sordu: eğitilmiş ajan uygulamada var mı? Yoktu (kodu çatallamayla geldi, ağırlıkları gelmemişti; canlı bot `ismcts-rand@200`, 2 kişide `greedy`). "Evet, ekle".
