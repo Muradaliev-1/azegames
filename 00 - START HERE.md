@@ -43,7 +43,7 @@ Domino, nərd, şahmat ve lotonun tek uygulamada oynandığı, arkadaş davetli,
 - Domino sırası onaylı (A-03). 2 kişilik ana kurallar alındı: 7'şer taş + 14'lük bazar, yalnız zorunluyken çekme, ilk tur 1|1 → 2|2 → … → 6|6 → 0|0 (hiçbiri yoksa yeniden dağıtım), puanlama 4 kişilikle aynı.
 
 ## Sıradaki işler
-0. **Büyük sıra [[07 - Ürün Yol Haritası]]'nda (A-09, A-10).** Ü0 kararları alındı (A-10, A-11; motor çatallandı). Geliştirici hesapları Ü4'te. Sonra Ü1: ana menü + oyun menüsü, oda katmanını oyundan ayırma, 3 dil altyapısı.
+0. **Büyük sıra [[07 - Ürün Yol Haritası]]'nda (A-09, A-10).** Ü0 kararları alındı (A-10, A-11; motor çatallandı). Geliştirici hesapları Ü4'te. Ü1 (ana menü, 3 dil, oda katmanı ayrı) yerelde yapıldı ve testli (A-13, 2026-12-01); canlıya alma onay bekliyor, AZ/RU çevirileri anadili gözden geçirmesi bekliyor.
 1. ~~2 kişilik kurallar (R-20..R-28) ve motor seçeneği~~ bitti (2026-11-27, tez `a0cd8b0`, 215 test, 11/11 mutant).
 2. ~~Arka uca senkron + 2 kişilik oda (yerel)~~ bitti (2026-11-27). Canlıya alındı (2026-11-27). 2 kişilik güçlü bot yapılmayacak (A-06).
 3. ~~Oyun yaratma + arkadaş davet (F-02)~~ bitti, canlıda (2026-11-29, A-07). Sonra F-03 Capacitor (A-03).

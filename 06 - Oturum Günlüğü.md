@@ -5,6 +5,14 @@ tags: [az-oyunlari, gunluk]
 
 Yeni oturum en üste eklenir.
 
+## 2026-12-01 · Ü1 uygulama iskeleti (A-13)
+- Kullanıcı: 2 kişilik oyun için ajan eğitimi gerekmez (07'ye yazıldı); "Evet, Ü1'e geç", "Do it here".
+- **Dil:** `i18n.ts` (≈150 anahtar, az/tr/ru), `t()`, `errText()`; view/model'deki bütün Türkçe metinler buraya taşındı. Sunucuya kodlar eklendi: hata `reason` (seat_locked, seat_taken, not_host_seats, seat_occupied, not_host_start, no_draw, not_turn, illegal, invalid; no_room/started/full zaten vardı), `game_started.round_no/starter`, `game_over.round_no/points/pot_add/waiting13`. Tur sonu ayrıntı satırları ve bildirimler (çekiş, ayrıldı, döndü, tur başı) arayüz dilinde kurulur.
+- **Ana menü:** oyun kartları + dil seçimi; domino menüsü = eski lobi + "← Oyunlar". Davetle gelen doğrudan domino menüsünde.
+- **Oda katmanı:** `main.py` (674 satır) → `roomhub.py` (oyundan bağımsız) + `domino_session.py` (DominoRoom) + ince `main.py`. Testlerdeki `main.BOT_DELAY` vb. yeni modüllere (`main.domino_session.BOT_DELAY`, `main.roomhub.RECONNECT_GRACE`, `main.roomhub.ROOM_SEED`). Mutantlar yeni dosyalara taşındı (kalıplar aynı; 4'ü yeni metne uyarlandı).
+- **Testler:** backend tam 155 geçti (yeni T-RH1..4 sahte oyunla oda katmanı, T-DM16 dil bağımsız alanlar). Mutasyon: 72/72 yakalandı (yeni 7 mutant: oda katmanı 3, Ü1 dil kodları 4). Frontend: tsc temiz, vitest 29 (dil sözlüğü üç dilde dolu ve yer tutucular aynı, hata kodu çevirisi, RU bildirimler), e2e 14/14 (E-8 kararsızlığı düzeltildi: bot oynayıp sıra bazara gelince panel açık olması doğru; 8/8 tekrar) (yeni E-12 ana menü + dil; testler `locale: tr-TR`, `openDomino` yardımcısı). Yerel önizlemede AZ ana menü/domino menüsü ve RU 2 kişilik oyun ekranı bakıldı.
+- Açık: AZ/RU çevirilerinin anadili konuşan biri tarafından gözden geçirilmesi; canlıya alma (onay bekliyor).
+
 ## 2026-11-30 · Otomatik 4 kişilik odada seviye (A-12 ek)
 - Kullanıcı: "önerdiğin sırayla gidelim"; sıra 1: "Oyna (4 kişi)" odasında seviye.
 - Karar (Claude): seviyeye göre ayrı bekleme kuyruğu (aynı seviyeyi seçen iki kişi eşleşir). Kurucunun seviyesini dayatmak yerine bu seçildi: ikinci gelen istemediği seviyeye düşmez. Bedeli: oyuncu azken farklı seviye seçenler birbirini bulamaz; bekleme ekranında seviye yazılı.

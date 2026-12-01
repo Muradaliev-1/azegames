@@ -5,6 +5,14 @@ tags: [az-oyunlari, karar]
 
 Yeni karar en üste eklenir. Biçim: ID · tarih · karar · gerekçe · geri alınabilir mi.
 
+## A-13 · 2026-12-01 · Ü1 uygulama iskeleti: ana menü, üç dil, oda katmanı ayrı
+Kullanıcı: "Evet, Ü1'e geç". Uygulama (Claude) kararları:
+- **Ana menü:** "Oyunlar" kartları (Domino açık; Nərd, Şahmat, Loto "yakında"), dil seçimi (AZ / TR / RU). Domino kartı bugünkü lobiyi açar ("← Oyunlar" ile geri). Davet bağlantısıyla gelen doğrudan domino menüsüne düşer. Menü seçimi sekmede hatırlanır (yenilemede kaybolmaz).
+- **Dil:** bütün metinler tek dosyada (`frontend/src/i18n.ts`). Dil: kullanıcının seçimi, yoksa tarayıcı dili (az/tr/ru), hiçbiri değilse **Azərbaycanca** (hedef pazar). Dil değişince sayfa yenilenir (masa jetonu sekmede kalır, oyuna geri dönülür). Sunucu metin değil kod gönderir (hatada `reason`, tur başında `round_no`/`starter`, tur sonunda `points`/`pot_add`/`waiting13`); eski metin alanları geriye uyum için duruyor. **AZ ve RU metinleri Claude çevirisi:** yayından önce anadili konuşan biri gözden geçirmeli (U-14).
+- **Oda katmanı:** `backend/roomhub.py` oyundan bağımsız (oda, koltuk, davet kodu, eşleşme kuyruğu, yeniden bağlanma, bot devralma); hiçbir oyunu içe aktarmaz (test T-RH1). Oyun `Room` alt sınıfı olarak takılır ve kancaları sağlar: `start_game`, `game_state_message`, `handle_game_message`, `resync`, `bot_takes_seat`, `seat_taken_over`/`release_seat`, `queue_key`/`lobby_extra`/`join_extra`. Domino: `backend/domino_session.py` (`DominoRoom`). `main.py` yalnız FastAPI uçları ve takma. Katman dominosuz sahte oyunla test edilir (`tests/test_roomhub.py`).
+- Kurallar ekranı Ü2'de (yol haritasında orada).
+Geri alınabilir: evet.
+
 ## A-12 · 2026-11-29 · Yapay zekâ seviyeleri; tezin eğitilmiş ajanı uygulamada
 Kullanıcı: "Evet, ekle" (eğitilmiş ajan insanlara karşı oynasın). Uygulama (Claude): özel masa (4 kişi) kurulurken seviye seçilir, varsayılan Zor (bugünkü bot):
 - **Kolay** `greedy` (oynayabildiği en büyük taş)
@@ -67,3 +75,4 @@ Kullanıcı kararları (2026-11-26): (1) Tek uygulama; içinden domino, nərd, �
 - ~~U-04, U-05, U-06, U-07, U-08, U-09~~ cevaplandı (A-10, 2026-11-29).
 - ~~U-10, U-11, U-12~~ cevaplandı (A-11, 2026-11-29).
 - **U-13** Aynı kişi iPhone'da Apple, Android'de Google ile girerse iki ayrı hesap olur. Hesap birleştirme (ikisini bağlama) ilk sürümde gerekli mi? Ü3'te karar.
+- **U-14** Azərbaycanca ve Rusça arayüz metinleri (`frontend/src/i18n.ts`) Claude çevirisi. Yayından önce kim gözden geçirecek (anadili konuşan biri)? Terimler: "süni intellekt", "bazar", "raund", "Рыба" (kapanma) doğru mu?

@@ -39,6 +39,7 @@ Neden arkadaşlık uygulama geneli: dominoda eklediğin arkadaşı nərd gelince
 - **Üç dil altyapısı** (Azərbaycanca, Türkçe, Rusça): bütün metinler tek dil dosyasından; erken yapılırsa ucuz, sonra her ekranda tek tek aranır.
 - Arka uçta oda katmanı oyundan ayrılır: oda, koltuk, davet kodu, yeniden bağlanma, bot devralma ortak; oyun yalnız "yeni oyun, oyuncuya durum, hamle uygula, bot hamlesi" arayüzünü sağlar. Domino bu arayüze ilk takılan oyun olur. İkinci oyun gelmeden yapılırsa ucuz, sonra yapılırsa oda/davet kodu yeniden yazılır.
 **Bitti:** ana menü → domino menüsü → oyun akışı canlıda; oda katmanı domino koduna dokunmadan testli; mevcut testler ve uçtan uca testler geçer.
+- **Durum (2026-12-01, A-13):** yerelde yapıldı ve testli (ana menü, üç dil, `roomhub.py` + `domino_session.py`). Kalan: canlıya alma, AZ/RU metinlerinin anadili gözden geçirmesi.
 
 ### Ü2 · Domino ilk sürüm içeriği
 - Açık işler: otomatik 4 kişilik odada bot devralma. (Tezle senkron kalktı, A-11.)
