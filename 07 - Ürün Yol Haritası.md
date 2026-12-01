@@ -39,10 +39,10 @@ Neden arkadaşlık uygulama geneli: dominoda eklediğin arkadaşı nərd gelince
 - **Üç dil altyapısı** (Azərbaycanca, Türkçe, Rusça): bütün metinler tek dil dosyasından; erken yapılırsa ucuz, sonra her ekranda tek tek aranır.
 - Arka uçta oda katmanı oyundan ayrılır: oda, koltuk, davet kodu, yeniden bağlanma, bot devralma ortak; oyun yalnız "yeni oyun, oyuncuya durum, hamle uygula, bot hamlesi" arayüzünü sağlar. Domino bu arayüze ilk takılan oyun olur. İkinci oyun gelmeden yapılırsa ucuz, sonra yapılırsa oda/davet kodu yeniden yazılır.
 **Bitti:** ana menü → domino menüsü → oyun akışı canlıda; oda katmanı domino koduna dokunmadan testli; mevcut testler ve uçtan uca testler geçer.
-- **Durum (2026-12-01, A-13):** canlıda ve testli (ana menü, üç dil, `roomhub.py` + `domino_session.py`); canlı kontrol 06'da. Kalan: AZ/RU metinlerinin anadili gözden geçirmesi (U-14).
+- **Durum (2026-12-01, A-13):** canlıda ve testli (ana menü, üç dil, `roomhub.py` + `domino_session.py`); canlı kontrol 06'da. Çeviriler kullanıcı tarafından gözden geçirildi (U-14 kapandı).
 
 ### Ü2 · Domino ilk sürüm içeriği
-- Açık işler: otomatik 4 kişilik odada bot devralma. (Tezle senkron kalktı, A-11.)
+- ~~Otomatik 4 kişilik odada bot devralma~~ **yapıldı (2026-12-01):** özel masadaki gibi; kopan oyuncu süre dolunca ya da bilerek çıkınca yerine bot, dönen koltuğunu geri alır. (Tezle senkron kalktı, A-11.)
 - **Yapay zekâ seviyeleri (A-12, yapıldı):** özel masada Kolay / Orta (tezin eğitilmiş ajanı) / Zor / Usta (melez). Otomatik 4 kişilik odada da seviye var (aynı seviye eşleşir, 2026-11-30). 2 kişide seviye ve 2 kişilik ajan eğitimi yapılmayacak (kullanıcı, 2026-12-01: "gerek yok"); 2 kişilik bot `greedy` kalır.
 - **Domino tam (A-10):** 101'in 3 kişilik ve takımsız 4 kişilik modları (F-08) ve Telefon (365) (F-07): motor + test + mutant, masa kurma ekranında açılır. Her ayarda bot oynar (gücü ölçülmeden "güçlü" denmez).
 - Kurallar ekranı, temel istatistik (oynanan, kazanılan), ayarlar.

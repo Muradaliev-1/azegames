@@ -75,4 +75,4 @@ Kullanıcı kararları (2026-11-26): (1) Tek uygulama; içinden domino, nərd, �
 - ~~U-04, U-05, U-06, U-07, U-08, U-09~~ cevaplandı (A-10, 2026-11-29).
 - ~~U-10, U-11, U-12~~ cevaplandı (A-11, 2026-11-29).
 - **U-13** Aynı kişi iPhone'da Apple, Android'de Google ile girerse iki ayrı hesap olur. Hesap birleştirme (ikisini bağlama) ilk sürümde gerekli mi? Ü3'te karar.
-- **U-14** Azərbaycanca ve Rusça arayüz metinleri (`frontend/src/i18n.ts`) Claude çevirisi. Yayından önce kim gözden geçirecek (anadili konuşan biri)? Terimler: "süni intellekt", "bazar", "raund", "Рыба" (kapanma) doğru mu?
+- ~~**U-14** Azərbaycanca ve Rusça arayüz metinleri Claude çevirisi; kim gözden geçirecek?~~ **Kapandı (2026-12-01):** kullanıcı çevirilere baktı, uygun ("güzel baktım çevirilere").

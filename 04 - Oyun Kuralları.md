@@ -51,6 +51,10 @@ Domino'da **iki oyun türü** var: **101** ve **Telefon (365)** (kullanıcı, 20
   - **Miktar (cevap, 2026-11-27):** 101'deki gibi **masadaki bütün ellerin toplamı** kenarda bekler (eşit kalanlarınki dahil).
   - **Birikme ve 13 eşiği (cevap, 2026-11-27: "101 gibi"):** üst üste eşitlikte birikir; sonraki turu kazanan bekleyeni tur puanıyla birlikte alır; 13 eşiği 101'deki gibi (R-11, R-16, R-17). Takımsız eşitlik için açık soru kalmadı.
 - **3 kişide açılış (cevap):** 2 kişilikteki merdiven (1|1, yoksa 2|2 … 6|6, yoksa 0|0; hiçbiri yoksa yeniden dağıtım).
+- **3 kişide bazar çekişi (cevap, 2026-12-01):** masa ayarı, Telefon'daki gibi: **tek-tek** (son 1 taş çekilmez) ya da **cüt-cüt** (2'şer, son 2 taş çekilmez).
+- **3 kişide bazar puanı (cevap, 2026-12-01):** tur sonunda bazarda kalan taşlar puana **girmez** (2 kişilik gibi).
+- **Maç sonu (cevap, 2026-12-01):** takımsızda (3 kişi, 4 kişi herkes kendine) **101'e ilk ulaşan oyuncu** kazanır.
+- **Kapanma ve yeniden başlama (cevap, 2026-12-01):** kapanma = çekilecek taş kalmamışken herkes art arda pas (R-10, R-23 gibi); maç başında puan yazılmadan bekleyenle biten turdan sonra çift merdiveniyle zorunlu açılış takımsızda da var (R-19, R-27 gibi).
 
 ### Ayarlanabilir kurallar (masa kurarken, A-05)
 Kullanıcı isteği: oyunu yaratan kişi kuralları kendisi belirler. Bilinen ayarlar:
@@ -58,7 +62,7 @@ Kullanıcı isteği: oyunu yaratan kişi kuralları kendisi belirler. Bilinen ay
 - Oyuncu sayısı: 2, 3, 4 (4'te takımlı / takımsız)
 - Bazar çekimi: tek-tek / cüt-cüt
 - Telefon: dominant eşiği (ör. 205 / 225 / 235 / 265), 35 nokaut aç/kapa
-- 101'in 3 kişilik ve takımsız 4 kişilik kuralları kısmen alındı (yukarıda, açık noktalarla).
+- 101'in 3 kişilik ve takımsız 4 kişilik kuralları alındı (yukarıda; son sorular 2026-12-01'de cevaplandı).
 Bot her ayar birleşiminde ayrıca test edilir. Tez ajanı yalnız 4 kişilik 101 için ölçüldü; diğer ayarlarda botun gücü ölçülmeden "güçlü" denmez.
 
 ## Loto

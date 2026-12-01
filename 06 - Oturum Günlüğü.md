@@ -5,6 +5,13 @@ tags: [az-oyunlari, gunluk]
 
 Yeni oturum en üste eklenir.
 
+## 2026-12-01 · Ü2 başladı: otomatik odada bot devralma
+- Kullanıcı: "güzel baktım çevirilere, şimdi devam et" → U-14 kapandı, Ü2'ye geçildi.
+- **Bot devralma (otomatik 4 kişilik oda):** önceden süre dolunca jeton siliniyordu ve kopan insanın sırası gelince oyun takılıyordu. Artık `roomhub._drop`/`expire_seat` başlamış her oyunda aynı yolu izler: kopan için süre tanınır, süre dolunca ya da bilerek çıkınca (`leave`) yerine bot oynar, jeton kalır, dönen koltuğunu geri alır; son insan çıkınca oda silinir. Bekleme odasından çıkan için eski davranış (koltuk tutulmaz).
+- **Testler:** T-DM8 genişledi (süre dolunca bot, dönüşte koltuk geri, bilerek çıkınca kalan insan yeni turu botlarla bitirir, iki kayıt da yeniden oynatmada TAMAM, son çıkışta oda silinir). Backend demo testleri 28/28. Mutasyon 73/73 (yeni: "otomatik odada kopan oyuncu bot yerine düşürülüyor", "otomatik odada dönen koltuğunu bottan geri almıyor"; değişen metne 5 kalıp uyarlandı; ilk koşuda bir mutantın sözdizimi bozuktu, düzeltilip tek başına yeniden koşuldu: yakalandı; artık her mutant derlenerek kontrol ediliyor).
+- **F-08 kural soruları cevaplandı** ([[04 - Oyun Kuralları]]): 3 kişide bazar masa ayarı (tek-tek / cüt-cüt), bazar puana girmez, takımsızda 101'e ilk ulaşan kazanır, kapanma ve R-19 yeniden başlama takımsızda da var.
+- Canlıya alınmadı (onay gerekir).
+
 ## 2026-12-01 · Ü1 uygulama iskeleti (A-13)
 - Kullanıcı: 2 kişilik oyun için ajan eğitimi gerekmez (07'ye yazıldı); "Evet, Ü1'e geç", "Do it here".
 - **Dil:** `i18n.ts` (≈150 anahtar, az/tr/ru), `t()`, `errText()`; view/model'deki bütün Türkçe metinler buraya taşındı. Sunucuya kodlar eklendi: hata `reason` (seat_locked, seat_taken, not_host_seats, seat_occupied, not_host_start, no_draw, not_turn, illegal, invalid; no_room/started/full zaten vardı), `game_started.round_no/starter`, `game_over.round_no/points/pot_add/waiting13`. Tur sonu ayrıntı satırları ve bildirimler (çekiş, ayrıldı, döndü, tur başı) arayüz dilinde kurulur.
