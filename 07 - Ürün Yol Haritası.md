@@ -42,7 +42,7 @@ Neden arkadaşlık uygulama geneli: dominoda eklediğin arkadaşı nərd gelince
 
 ### Ü2 · Domino ilk sürüm içeriği
 - Açık işler: otomatik 4 kişilik odada bot devralma. (Tezle senkron kalktı, A-11.)
-- **Yapay zekâ seviyeleri (A-12, yapıldı):** özel masada Kolay / Orta (tezin eğitilmiş ajanı) / Zor / Usta (melez). Otomatik 4 kişilik odada da seviye var (aynı seviye eşleşir, 2026-11-30). Kalan: 2 kişide seviye; 2 kişilik için ajan eğitimi/ölçümü.
+- **Yapay zekâ seviyeleri (A-12, yapıldı):** özel masada Kolay / Orta (tezin eğitilmiş ajanı) / Zor / Usta (melez). Otomatik 4 kişilik odada da seviye var (aynı seviye eşleşir, 2026-11-30). 2 kişide seviye ve 2 kişilik ajan eğitimi yapılmayacak (kullanıcı, 2026-12-01: "gerek yok"); 2 kişilik bot `greedy` kalır.
 - **Domino tam (A-10):** 101'in 3 kişilik ve takımsız 4 kişilik modları (F-08) ve Telefon (365) (F-07): motor + test + mutant, masa kurma ekranında açılır. Her ayarda bot oynar (gücü ölçülmeden "güçlü" denmez).
 - Kurallar ekranı, temel istatistik (oynanan, kazanılan), ayarlar.
 **Bitti:** kapalı testte (5 ila 10 gerçek kullanıcı) bir hafta hatasız oynanır.
