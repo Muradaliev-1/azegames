@@ -46,7 +46,7 @@ Neden arkadaşlık uygulama geneli: dominoda eklediğin arkadaşı nərd gelince
 - **Yapay zekâ seviyeleri (A-12, yapıldı):** özel masada Kolay / Orta (tezin eğitilmiş ajanı) / Zor / Usta (melez). Otomatik 4 kişilik odada da seviye var (aynı seviye eşleşir, 2026-11-30). 2 kişide seviye ve 2 kişilik ajan eğitimi yapılmayacak (kullanıcı, 2026-12-01: "gerek yok"); 2 kişilik bot `greedy` kalır.
 - **Domino tam (A-10):** 101'in 3 kişilik ve takımsız 4 kişilik modları (F-08) ve Telefon (365) (F-07): motor + test + mutant, masa kurma ekranında açılır. Her ayarda bot oynar (gücü ölçülmeden "güçlü" denmez).
   - **F-08 yapıldı ve canlıda (2026-12-02, A-14):** motor, oda, ekran, testler; canlı kontrol 06'da. Otomatik odada bot devralma da canlıda.
-  - **F-07 Telefon yapıldı (2026-12-02, A-15):** motor, oda, çatallı tahta, masa kurma; yerelde, testli. Kalan: canlıya alma, iki açık kural sorusu (0|0, ek tur eşitliği). Sırada kurallar ekranı, istatistik, ayarlar.
+  - **F-07 Telefon yapıldı (2026-12-02, A-15):** motor, oda, çatallı tahta, masa kurma; testli ve canlıda (2026-12-02). Kalan: iki açık kural sorusu (0|0, ek tur eşitliği). Sırada kurallar ekranı, istatistik, ayarlar.
 - Kurallar ekranı, temel istatistik (oynanan, kazanılan), ayarlar.
 **Bitti:** kapalı testte (5 ila 10 gerçek kullanıcı) bir hafta hatasız oynanır.
 
