@@ -5,6 +5,13 @@ tags: [az-oyunlari, gunluk]
 
 Yeni oturum en üste eklenir.
 
+## 2026-12-02 · Takımsız 101 (F-08, A-14)
+- **Motor:** `RoundN`, `MatchN`, `deal_hands_n` (`domino/engine.py` sonuna; eski sınıflar aynı). Testler `tests/test_n_player.py` T-N1..T-N9 (dağıtım, tek-tek ve cüt-cüt çekiş ve son taş(lar), bitirme ve kapanma puanı, eşitlik havuzu, maç puanı ve 13 eşiği, açılış merdiveni ve yeniden dağıtım, rastgele 300 maçta değişmezler, kopya). Motor test grubu 136/136.
+- **Uygulama:** `DemoGame(teams, draw)`, `DominoRoom` seçenekleri (`teams=0`, `draw=1`), `create=3`; durumda `teams`/`draw`, tur sonunda `counted` (oyuncu başına). Testler T-DM17 (3 kişi tek-tek ve cüt-cüt, 4 kişi takımsız tam maç; kayıtlar RoundN ile yeniden oynatılır, bağımsız MatchN ile skor aynı) ve T-DM17b (WebSocket özel masa). Demo testleri 30/30.
+- **Mutasyon:** 102/102 yakalandı (ilk koşuda 101/102: "takımsızda seviye uygulanıyor" yaşadı; T-DM17b'ye seviyeli takımsız masa eklendi, mutant tek başına yeniden koşuldu: yakalandı) (F-08 motor 16, uygulama 13; değişen metne 4 kalıp uyarlandı; motor mutantları yalnız `--only nplayer` grubuyla koşar, mutasyon aracına 5. öğe olarak test grubu eklendi).
+- **Ekran:** masa kurma 4 / 3 / 2 kişi, Takımlı / Takımsız, Tek-tek / Cüt-cüt; 3 kişide yan koltuklar; skor ve tur sonu oyuncu başına. vitest 32 (N-1..N-3), e2e 16/16 (mutasyon koşarken bir kez E-10 zaman aşımı; tek başına 3/3 ve yük yokken tam koşuda geçti) (yeni E-13 3 kişi tek-tek, E-14 4 kişi takımsız; E-9'da "Takımsız" artık açık). Yerel önizlemede telefonda 3 kişilik masa kurma, oyun ve tur sonu ekranına bakıldı.
+- Canlıya alınmadı (onay gerekir).
+
 ## 2026-12-01 · Ü2 başladı: otomatik odada bot devralma
 - Kullanıcı: "güzel baktım çevirilere, şimdi devam et" → U-14 kapandı, Ü2'ye geçildi.
 - **Bot devralma (otomatik 4 kişilik oda):** önceden süre dolunca jeton siliniyordu ve kopan insanın sırası gelince oyun takılıyordu. Artık `roomhub._drop`/`expire_seat` başlamış her oyunda aynı yolu izler: kopan için süre tanınır, süre dolunca ya da bilerek çıkınca (`leave`) yerine bot oynar, jeton kalır, dönen koltuğunu geri alır; son insan çıkınca oda silinir. Bekleme odasından çıkan için eski davranış (koltuk tutulmaz).

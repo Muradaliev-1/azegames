@@ -45,6 +45,7 @@ Neden arkadaşlık uygulama geneli: dominoda eklediğin arkadaşı nərd gelince
 - ~~Otomatik 4 kişilik odada bot devralma~~ **yapıldı (2026-12-01):** özel masadaki gibi; kopan oyuncu süre dolunca ya da bilerek çıkınca yerine bot, dönen koltuğunu geri alır. (Tezle senkron kalktı, A-11.)
 - **Yapay zekâ seviyeleri (A-12, yapıldı):** özel masada Kolay / Orta (tezin eğitilmiş ajanı) / Zor / Usta (melez). Otomatik 4 kişilik odada da seviye var (aynı seviye eşleşir, 2026-11-30). 2 kişide seviye ve 2 kişilik ajan eğitimi yapılmayacak (kullanıcı, 2026-12-01: "gerek yok"); 2 kişilik bot `greedy` kalır.
 - **Domino tam (A-10):** 101'in 3 kişilik ve takımsız 4 kişilik modları (F-08) ve Telefon (365) (F-07): motor + test + mutant, masa kurma ekranında açılır. Her ayarda bot oynar (gücü ölçülmeden "güçlü" denmez).
+  - **F-08 yapıldı (2026-12-02, A-14):** motor, oda, ekran, testler; yerelde. Kalan: canlıya alma. Sırada Telefon (F-07).
 - Kurallar ekranı, temel istatistik (oynanan, kazanılan), ayarlar.
 **Bitti:** kapalı testte (5 ila 10 gerçek kullanıcı) bir hafta hatasız oynanır.
 

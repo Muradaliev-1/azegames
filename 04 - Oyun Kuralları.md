@@ -37,9 +37,11 @@ Domino'da **iki oyun türü** var: **101** ve **Telefon (365)** (kullanıcı, 20
 
 - **Dominant sınırı (cevap):** kaybeden tam 225'teyse **1-0**; 2-0 yalnız 225'in altında (eşik ≥ değer yeterli).
 - **Kapanma puanı (cevap):** 5'e yukarı yuvarlanır; **eşitlik 101'deki gibi** (R-11: dört elin toplamı havuza, sonraki turu kazanan alır).
+- **Açılış puanı (cevap, 2026-12-02):** masadaki ilk taş yalnız **5|5 = 10** ve **5|0 = 5** ise puan yazar; başka hiçbir açılış taşı puan yazmaz (ör. 2|3 açılışı 5'in katı olsa da puansız).
 - **Başlangıç (cevap):** 101 gibi: ilk tur 1|1 (bazar varsa yoksa 2|2 … 6|6 … 0|0 merdiveni, hiçbiri yoksa yeniden dağıtım), sonraki turlar son taşı koyan, herhangi taşla.
 
 ### Telefon: açık sorular
+- Bir oyuncu tur ortasında (oynayışla) 365'e ulaşırsa oyun hemen mi biter, tur sonunda mı bakılır? (2026-12-02 soruldu, cevap bekliyor)
 - Tek oynayış sınırı: 35 en yüksek değer; uç toplamı kuralıyla motor testinde doğrulanacak.
 - (Kapandı) Telefon'da R-19 (1|1 ile yeniden başlama) yok: kullanıcı teyit etti.
 
@@ -62,7 +64,7 @@ Kullanıcı isteği: oyunu yaratan kişi kuralları kendisi belirler. Bilinen ay
 - Oyuncu sayısı: 2, 3, 4 (4'te takımlı / takımsız)
 - Bazar çekimi: tek-tek / cüt-cüt
 - Telefon: dominant eşiği (ör. 205 / 225 / 235 / 265), 35 nokaut aç/kapa
-- 101'in 3 kişilik ve takımsız 4 kişilik kuralları alındı (yukarıda; son sorular 2026-12-01'de cevaplandı).
+- 101'in 3 kişilik ve takımsız 4 kişilik kuralları alındı (yukarıda; son sorular 2026-12-01'de cevaplandı). **Motorda (2026-12-02, A-14):** `RoundN`/`MatchN`, testler T-N1..T-N9, T-DM17.
 Bot her ayar birleşiminde ayrıca test edilir. Tez ajanı yalnız 4 kişilik 101 için ölçüldü; diğer ayarlarda botun gücü ölçülmeden "güçlü" denmez.
 
 ## Loto

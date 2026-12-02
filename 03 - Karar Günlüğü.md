@@ -5,6 +5,16 @@ tags: [az-oyunlari, karar]
 
 Yeni karar en üste eklenir. Biçim: ID · tarih · karar · gerekçe · geri alınabilir mi.
 
+## A-14 · 2026-12-02 · Takımsız 101 (F-08): 3 kişi ve 4 kişi herkes kendine
+Kurallar kullanıcıdan ([[04 - Oyun Kuralları]], son sorular 2026-12-01). Uygulama (Claude) kararları:
+- **Motor:** `domino/engine.py`'ye ayrı sınıflar `RoundN` / `MatchN` / `deal_hands_n` (4 ve 2 kişilik sınıflara dokunulmadı). Çekiş masa ayarı (`draw` 1 ya da 2, son `draw` taş çekilmez); kapanma = n art arda pas; bitirene bütün rakiplerin eli; kapanmada en düşük el, en düşük eşitse bütün eller herkesin bekleyenine; açılış çift merdiveni, çift yoksa yeniden dağıtım.
+- **Masa:** yalnız özel masada (masa kurma ekranı): 4 / 3 / 2 kişi; 4 kişide Takımlı / Takımsız; 3 kişide Tek-tek / Cüt-cüt. Otomatik eşleşme değişmedi (4 kişilik takımlı ve 2 kişilik).
+- **Bot:** takımsızda `greedy` (2 kişilik gibi), **seviye yok**: DMC ağı ve arama 4 kişilik takımlı gözlemle eğitildi/ölçüldü. Gücü ölçülmedi, "güçlü" denmez.
+- **Ekran:** 3 kişide sıradaki oyuncu solda, sonraki sağda, üst koltuk boş (oyun sırası 4 kişilikteki gibi). Takımsızda partner yok: yalnız ben "kendi" rengindeyim. Skor çubuğunda sağda en yüksek puanlı rakip; tur sonunda her oyuncunun satırı. Birden çok yapay zekâ koltuk numarasıyla ayrılır ("Yapay zekâ 2").
+- **Kayıt:** takımsız turlar ayrı dosyaya (`records/demonp.jsonl`), "np" biçiminde (oyuncu sayısı, çekiş modu, başlangıç bazarı, çekişler); `RoundN` ile yeniden oynatılır.
+- Yeni metinler (3 dilde, Claude çevirisi): "3 kişi", "Takımsız", "Bazardan çekiş", "Tek-tek", "Cüt-cüt" ve iki açıklama satırı.
+Geri alınabilir: evet.
+
 ## A-13 · 2026-12-01 · Ü1 uygulama iskeleti: ana menü, üç dil, oda katmanı ayrı
 Kullanıcı: "Evet, Ü1'e geç". Uygulama (Claude) kararları:
 - **Ana menü:** "Oyunlar" kartları (Domino açık; Nərd, Şahmat, Loto "yakında"), dil seçimi (AZ / TR / RU). Domino kartı bugünkü lobiyi açar ("← Oyunlar" ile geri). Davet bağlantısıyla gelen doğrudan domino menüsüne düşer. Menü seçimi sekmede hatırlanır (yenilemede kaybolmaz).
