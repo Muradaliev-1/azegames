@@ -40,8 +40,13 @@ Domino'da **iki oyun türü** var: **101** ve **Telefon (365)** (kullanıcı, 20
 - **Açılış puanı (cevap, 2026-12-02):** masadaki ilk taş yalnız **5|5 = 10** ve **5|0 = 5** ise puan yazar; başka hiçbir açılış taşı puan yazmaz (ör. 2|3 açılışı 5'in katı olsa da puansız).
 - **Başlangıç (cevap):** 101 gibi: ilk tur 1|1 (bazar varsa yoksa 2|2 … 6|6 … 0|0 merdiveni, hiçbiri yoksa yeniden dağıtım), sonraki turlar son taşı koyan, herhangi taşla.
 
+- **365 anı (cevap, 2026-12-02):** 365'e ulaşmaya **tur sonunda** bakılır (tur ortasında oyun bitmez). Yalnız bir taraf 365'i geçtiyse o kazanır.
+- **İki taraf birden 365'i geçerse (cevap, 2026-12-02):** bir tur daha oynanır; o turun sonunda **en çok puanı olan** kazanır.
+
 ### Telefon: açık sorular
-- Bir oyuncu tur ortasında (oynayışla) 365'e ulaşırsa oyun hemen mi biter, tur sonunda mı bakılır? (2026-12-02 soruldu, cevap bekliyor)
+- Tek kalan 0|0 Telefon'da 10 mu (101'deki R-12 gibi), 0 mı? (2026-12-02 soruldu, cevap yok; motor şimdilik 0 sayar, tek satırla değişir)
+- Ek turdan sonra puanlar eşitse? (motor şimdilik bir tur daha oynatır)
+- Takımsız (3 ya da 4 kişi) Telefon'da dominant: kazananın rakiplerinden **en yüksek puanlısı** eşiğin altındaysa 2 mi? (Claude yorumu, motor böyle; doğrulanmadı)
 - Tek oynayış sınırı: 35 en yüksek değer; uç toplamı kuralıyla motor testinde doğrulanacak.
 - (Kapandı) Telefon'da R-19 (1|1 ile yeniden başlama) yok: kullanıcı teyit etti.
 

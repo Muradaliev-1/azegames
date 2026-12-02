@@ -5,6 +5,15 @@ tags: [az-oyunlari, gunluk]
 
 Yeni oturum en üste eklenir.
 
+## 2026-12-02 · Telefon (365) (F-07, A-15)
+- Kullanıcı cevapları: açılışta yalnız 5|5 = 10 ve 5|0 = 5; 365'e tur sonunda bakılır; iki taraf geçerse bir tur daha, sonunda en çok puanlı kazanır. 0|0 sorusu cevapsız (motor 0 sayar).
+- **Motor:** `domino/telefon.py` + `tests/test_telefon.py` T-T1..T-T8 (çatal ve kollar, açılış puanı, takıma puan, bazar ve son taş, tur sonu 5'e yuvarlama ve havuz, 365/ek tur/dominant/nokaut, açılış merdiveni, rastgele 240 maçta değişmezler: tek oynayış ≤ 35, bot en çok puanlı hamleyi seçer). Telefon motor testleri 8/8.
+- **Uygulama:** `telefon_game.py` (`TelefonGame(DemoGame)`), `DominoRoom` seçenekleri `game=telefon`, `knockout=0`, `dominant=235`; oda yayınları oyundan bağımsız (`move_dict`, `board_payload`). T-DM18 (2/3/4 kişi tam maç, kayıt TelefonRound ile yeniden oynatılır, bağımsız TelefonMatch ile skor aynı), T-DM18b (WebSocket özel masa, otomatik odada Telefon yok). Demo testleri 32/32.
+- **Mutasyon:** tam koşu 136/136 mutant yakalandı (F-07 Telefon 34/34 dahil).
+- **Ekran:** `src/telefon.ts` (tahta mantığı), `crossLayout` (çatallı dizilim; `chain`'e iç sınır, 101 davranışı aynı), masa kurma Oyun/Telefon seçenekleri, oda kuralları satırı, tur sonu (nokaut rozeti, tur sonu ve oynayış puanı, genel skor, ek tur), puan bildirimi. vitest 38/38 (T-1..T-3: 1200 rastgele masada farklı alan boylarında çakışma yok; TM-1..TM-3). e2e 18/18 (E-8 bir kez bazar çekişi olmadığı için düştü, 5 tura kadar devam edecek şekilde sağlamlaştırıldı) (yeni E-15 Telefon 2 kişi, E-16 Telefon 4 kişi her hamlede tahta çakışmasız ve eşleşen sayılar bitişik). Yerel önizlemede 4 kişilik Telefon masası, yukarı kol ve tur sonu ekranı kontrol edildi.
+- Hata ayıklama: ilk çatallı dizilimde rastgele masalarda çakışma çıktı (içe dönen satırda çift muafiyeti, enine çiftin komşu kola taşması, dar kolda köşe payı); her biri testle bulunup düzeltildi.
+- Canlıya alınmadı (onay gerekir).
+
 ## 2026-12-02 · Takımsız 101 (F-08, A-14)
 - **Motor:** `RoundN`, `MatchN`, `deal_hands_n` (`domino/engine.py` sonuna; eski sınıflar aynı). Testler `tests/test_n_player.py` T-N1..T-N9 (dağıtım, tek-tek ve cüt-cüt çekiş ve son taş(lar), bitirme ve kapanma puanı, eşitlik havuzu, maç puanı ve 13 eşiği, açılış merdiveni ve yeniden dağıtım, rastgele 300 maçta değişmezler, kopya). Motor test grubu 136/136.
 - **Uygulama:** `DemoGame(teams, draw)`, `DominoRoom` seçenekleri (`teams=0`, `draw=1`), `create=3`; durumda `teams`/`draw`, tur sonunda `counted` (oyuncu başına). Testler T-DM17 (3 kişi tek-tek ve cüt-cüt, 4 kişi takımsız tam maç; kayıtlar RoundN ile yeniden oynatılır, bağımsız MatchN ile skor aynı) ve T-DM17b (WebSocket özel masa). Demo testleri 30/30.

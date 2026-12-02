@@ -5,6 +5,16 @@ tags: [az-oyunlari, karar]
 
 Yeni karar en üste eklenir. Biçim: ID · tarih · karar · gerekçe · geri alınabilir mi.
 
+## A-15 · 2026-12-02 · Telefon (365) (F-07)
+Kurallar kullanıcıdan ([[04 - Oyun Kuralları]], Telefon; açılış puanı, 365 anı ve iki taraf 365'i geçince ek tur 2026-12-02'de cevaplandı). Uygulama (Claude) kararları:
+- **Motor:** ayrı dosya `domino/telefon.py` (101 motoruna dokunulmadı): `TelBoard` (ana sıra + çatal + U/D kolları, uç toplamı), `TelefonRound`, `TelefonMatch` (365 tur sonunda, ek tur, dominant, 35 nokaut, havuz), `TelefonGreedy` (en çok puanlı hamle; yalnız gözlemle). **Açık soru:** tek kalan 0|0 Telefon'da şimdilik 0 sayılır (`ZERO_ZERO_SINGLE_VALUE_TELEFON`, tek satır).
+- **Ek tur sonrası eşitlik** (kuralda yok): motor bir tur daha oynatır (açık soru olarak 04'te).
+- **Takımsız Telefon'da dominant:** kazananın rakiplerinden en yüksek puanlısı eşiğin altındaysa 2 (kuralda iki taraf anlatıldı; çok taraflı yorum Claude'un, 04'e not).
+- **Masa:** yalnız özel masada; masa kurma ekranında Oyun: 101 / Telefon; Telefon'da 2/3/4 kişi, 4 kişide takımlı/takımsız, 2 ve 3 kişide tek-tek/cüt-cüt, 35 nokaut açık/kapalı, dominant eşiği 205/225/235/265. Seviye yok, bot `telefon-greedy` (gücü ölçülmedi).
+- **Protokol:** durumda `game: "telefon"`, `arms`, `spinner`, `ends`, `round_points`; hamlede `side` (L/R/U/D); yayında `points`; maç skoru tur içinde canlı; tur sonunda `series` (genel skor).
+- **Ekran:** çatallı dizilim: çatal ortada dik; sol/sağ kollar yatay yılan, yukarı kol yukarı gidip sağa, aşağı kol aşağı gidip sola döner (kollar birbirinin alanına girmez; sığmazsa masa küçülür). Puan yazan oynayış bildirilir ("+15 yazdı"). Kayıt `records/demotel.jsonl` ("tel" biçimi).
+Geri alınabilir: evet.
+
 ## A-14 · 2026-12-02 · Takımsız 101 (F-08): 3 kişi ve 4 kişi herkes kendine
 Kurallar kullanıcıdan ([[04 - Oyun Kuralları]], son sorular 2026-12-01). Uygulama (Claude) kararları:
 - **Motor:** `domino/engine.py`'ye ayrı sınıflar `RoundN` / `MatchN` / `deal_hands_n` (4 ve 2 kişilik sınıflara dokunulmadı). Çekiş masa ayarı (`draw` 1 ya da 2, son `draw` taş çekilmez); kapanma = n art arda pas; bitirene bütün rakiplerin eli; kapanmada en düşük el, en düşük eşitse bütün eller herkesin bekleyenine; açılış çift merdiveni, çift yoksa yeniden dağıtım.
