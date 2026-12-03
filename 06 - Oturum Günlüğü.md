@@ -5,6 +5,12 @@ tags: [az-oyunlari, gunluk]
 
 Yeni oturum en üste eklenir.
 
+## 2026-12-03 · Telefon düzeltmeleri ve "Masayı kur" sessizliği
+- **Kullanıcı cevapları:** tek kalan 0|0 Telefon'da 10; ek turdan sonra eşitse bir tur daha; takımsız Telefon'da dominant yorumu doğru. 04'e yazıldı, açık sorulardan çıktı.
+- **Hata (kullanıcı canlıda gördü):** motor çatalı "masaya ilk gelen çift" yapıyordu; 1|1 önce gelip 6|6'nın iki yanı önce kapanınca telefon 1|1 oldu. Doğru kural: telefon **iki yanı ilk kapanan çift** (04 düzeltildi, A-16). Motor (`TelBoard.place`) ve ekran (`src/telefon.ts`) değişti: çatal yeri iki yanı kapanana dek yok. Testler: T-T1 kullanıcının durumu (1|1, 1|6, 6|6, 6|3 → telefon 6|6; sonra 1|1 kapanınca değişmez), vitest T-4 aynısı. Yeni mutantlar: tek çift ilk eklemede telefon, masaya ilk gelen çift telefon, sonraki çift de telefon, 0|0 = 0; F-07 mutantları 36/36 yakalandı (tam koşu bu değişiklikte yapılmadı; değişiklik yalnız `domino/telefon.py`).
+- **"Masayı kur"a basınca bir şey olmuyor:** canlıda tekrarlanınca masa kuruldu; sebep büyük ihtimalle ücretsiz Render sunucusunun uykudan uyanması (bir dakikaya kadar) ve lobide "bağlanıyor" bildiriminin gizli olması. Düzeltme: lobide alt bildirim ("Sunucuya bağlanılıyor… uykudaysa bir dakikayı bulabilir"), bağlanırken "Masayı kur" düğmesi kilitli ve "Bağlantı kuruluyor…" yazar, sayfa açılınca sunucu `/rooms` ile uyandırılır. e2e E-17 (ulaşılamayan sunucuda bildirim ve kilit).
+- Testler: backend tam 176/176, vitest 39/39, e2e 19/19 (E-10 tam koşuda CPU yükünde zaman aşımı, tek başına geçti). Commit: backend e553dc9, frontend ad47da8.
+
 ## 2026-12-02 · Telefon (365) (F-07, A-15)
 - Kullanıcı cevapları: açılışta yalnız 5|5 = 10 ve 5|0 = 5; 365'e tur sonunda bakılır; iki taraf geçerse bir tur daha, sonunda en çok puanlı kazanır. 0|0 sorusu cevapsız (motor 0 sayar).
 - **Motor:** `domino/telefon.py` + `tests/test_telefon.py` T-T1..T-T8 (çatal ve kollar, açılış puanı, takıma puan, bazar ve son taş, tur sonu 5'e yuvarlama ve havuz, 365/ek tur/dominant/nokaut, açılış merdiveni, rastgele 240 maçta değişmezler: tek oynayış ≤ 35, bot en çok puanlı hamleyi seçer). Telefon motor testleri 8/8.

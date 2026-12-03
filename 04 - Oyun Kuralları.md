@@ -26,7 +26,7 @@ Domino'da **iki oyun türü** var: **101** ve **Telefon (365)** (kullanıcı, 20
 - **Bazar çekimi:** masa ayarı: **tek-tek** ya da **cüt-cüt** (2'şer).
 - **Oyuncu sayısı:** 2, 3, 4 (4'te takımlı ya da takımsız).
 
-- **4 yön (cevap):** masaya gelen **ilk çift**, açılış taşı olmasa da sonradan gelse de; iki yanı kapanınca 4 yöne açılır. Sonraki çiftler açılmaz.
+- **4 yön (cevap, 2026-12-03'te düzeltildi):** telefon, **iki yanı ilk kapanan çifttir** (masaya ilk gelen çift olmayabilir; açılış taşı olmasa da olur). İki yanı kapandığı anda 4 yöne açılır ve yalnız onun 4 tarafına oynanır; sonraki çiftler açılmaz. (Önceki yazım "masaya gelen ilk çift"ti; kullanıcı canlı oyunda 1|1 önce gelip 6|6 önce kapanınca hatayı gösterdi.)
 - **35 (cevap):** bir oynayışta yazılabilecek en yüksek puan zaten 35 (kullanıcı); yani nokaut = tam 35. Motor bunu bir değişmez olarak test eder (tek oynayışta > 35 olmamalı).
 - **Tur sonu (cevap):** elini bitirene rakiplerin el toplamı **5'in katına yukarı yuvarlanarak** yazılır (12 → 15, 15 → 15).
 - **Uç toplamı (cevap):** bir kolun ucunda duran çift **iki kez** sayılır (6|6 = 12). 4 yön açıldıktan sonra **4 ucun toplamı** alınır; çiftin henüz oynanmamış tarafı **0** sayılır (ör. 3 tarafa oynanmış, 4.'ye oynanmamışsa 3 uç toplanır).
@@ -41,12 +41,11 @@ Domino'da **iki oyun türü** var: **101** ve **Telefon (365)** (kullanıcı, 20
 - **Başlangıç (cevap):** 101 gibi: ilk tur 1|1 (bazar varsa yoksa 2|2 … 6|6 … 0|0 merdiveni, hiçbiri yoksa yeniden dağıtım), sonraki turlar son taşı koyan, herhangi taşla.
 
 - **365 anı (cevap, 2026-12-02):** 365'e ulaşmaya **tur sonunda** bakılır (tur ortasında oyun bitmez). Yalnız bir taraf 365'i geçtiyse o kazanır.
-- **İki taraf birden 365'i geçerse (cevap, 2026-12-02):** bir tur daha oynanır; o turun sonunda **en çok puanı olan** kazanır.
+- **İki taraf birden 365'i geçerse (cevap, 2026-12-02):** bir tur daha oynanır; o turun sonunda **en çok puanı olan** kazanır. Ek turdan sonra da eşitse yine bir tur daha (cevap, 2026-12-03).
+- **Tek kalan 0|0 (cevap, 2026-12-03):** 10 sayılır (101'deki R-12 gibi).
+- **Takımsız Telefon'da dominant (cevap, 2026-12-03):** kazananın rakiplerinden en yüksek puanlısı eşiğin altındaysa genel skora 2.
 
 ### Telefon: açık sorular
-- Tek kalan 0|0 Telefon'da 10 mu (101'deki R-12 gibi), 0 mı? (2026-12-02 soruldu, cevap yok; motor şimdilik 0 sayar, tek satırla değişir)
-- Ek turdan sonra puanlar eşitse? (motor şimdilik bir tur daha oynatır)
-- Takımsız (3 ya da 4 kişi) Telefon'da dominant: kazananın rakiplerinden **en yüksek puanlısı** eşiğin altındaysa 2 mi? (Claude yorumu, motor böyle; doğrulanmadı)
 - Tek oynayış sınırı: 35 en yüksek değer; uç toplamı kuralıyla motor testinde doğrulanacak.
 - (Kapandı) Telefon'da R-19 (1|1 ile yeniden başlama) yok: kullanıcı teyit etti.
 
