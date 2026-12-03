@@ -8,7 +8,7 @@ Yeni karar en üste eklenir. Biçim: ID · tarih · karar · gerekçe · geri al
 ## A-16 · 2026-12-03 · Telefon: iki yanı ilk kapanan çift; 0|0 = 10; lobide bağlantı bildirimi
 - Kullanıcı canlı oyunda hatayı gösterdi: telefon masaya ilk gelen çift değil, **iki yanı ilk kapanan çift** ([[04 - Oyun Kuralları]]). Motor ve ekran düzeltildi (A-15'teki "masaya gelen ilk çift" yazımının yerine).
 - Tek kalan 0|0 Telefon'da 10; ek tur sonrası eşitlikte bir tur daha; takımsız dominant yorumu: kullanıcı onayladı.
-- Uyuyan sunucuda lobi sessiz kalmasın: bağlanırken bildirim ve kilitli düğme; sayfa açılınca sunucu uyandırılır (ücretsiz Render'ın uykusu Ü4'te ücretli plana geçince kalkar).
+- Uyuyan sunucuda lobi sessiz kalmasın: bağlanırken bildirim ve kilitli düğme; sayfa açılınca sunucu uyandırılır (ücretsiz Render planı boşta uyur; kalıcı çözüm barındırma kararına bağlı).
 Geri alınabilir: evet.
 
 ## A-15 · 2026-12-02 · Telefon (365) (F-07)
