@@ -11,7 +11,7 @@ Yeni oturum en üste eklenir.
 - **Uygulama:** protokolde hamle `parts` (en az 2), kayıtta `with_next`; `DemoGame._apply` çekişleri hamlenin bütün olaylarından sonra arar (birden çok olay). T-DM18: insan kullanıcının örneğini `parts` ile oynar, tek kez 10; rastgele maçlarda botların birlikte atmaları kayıttan aynen yeniden oynatılır.
 - **Ekran:** "4|4 + 1|1 birlikte at · +10" düğmesi (her seçenek bir düğme, bildirimin üstünde), tek taşın yerleri arasında birlikte atma yok, iyimser hamle çiftlerin hepsini koyar, başkasının birlikte atmasında el sayısı parça sayısı kadar düşer. TM-4; e2e E-18 (kullanıcının durumu istemciye `__domino.feed` ile verilir: düğme, etiket, bildirimle çakışmama, sunucuya giden `parts`). Rastgele oyunla deneme 9 turda insana fırsat vermedi, bu yüzden durum verildi.
 - **Testler:** backend tam 177/177, vitest 40/40, e2e 19/19 (+ E-18 ayrıca geçti; CSS değişikliğinden sonra E-6 ve E-18 yeniden geçti), yeni 7 mutantın hepsi yakalandı (bot mutantı ilk koşuda kaçtı, test güçlendirildi). Tam mutasyon 145/145 yakalandı (2026-12-03).
-- Commit: backend 60012f1, frontend 08e27c4. Canlıya alınmadı.
+- Commit: backend 60012f1, frontend 08e27c4. Canlıya alındı (2026-12-03, kullanıcı onayıyla; açık bir özel masa vardı, kullanıcı beklemeden gönder dedi): frontend paketinde "birlikte at" var, canlı backend 2 kişilik Telefon'da yasal hamlelerde `parts` gönderdi (deneme betiği `live_multi_probe.py`).
 
 ## 2026-12-03 · Telefon düzeltmeleri ve "Masayı kur" sessizliği
 - **Kullanıcı cevapları:** tek kalan 0|0 Telefon'da 10; ek turdan sonra eşitse bir tur daha; takımsız Telefon'da dominant yorumu doğru. 04'e yazıldı, açık sorulardan çıktı.
