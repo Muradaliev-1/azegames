@@ -5,6 +5,11 @@ tags: [az-oyunlari, karar]
 
 Yeni karar en üste eklenir. Biçim: ID · tarih · karar · gerekçe · geri alınabilir mi.
 
+## A-17 · 2026-12-03 · Telefon: çiftleri birlikte atma
+- Kural kullanıcıdan ([[04 - Oyun Kuralları]]): 2-4 çift, her biri ayrı uca, yalnız son uç toplamı 5'in katıysa, puan bir kez. Uygulama kararı (Claude): birlikte atma ayrı bir düğmeyle oynanır (sürükle-bırakta iki taşı birden taşımak zor ve tek taş hamlesiyle karışır); her geçerli grup bir düğme, üzerinde yazacağı puan.
+- Test için istemciye `__domino.feed` (sunucu mesajını yalnız istemcide uygular) eklendi; oyun mantığı kullanmaz.
+Geri alınabilir: evet.
+
 ## A-16 · 2026-12-03 · Telefon: iki yanı ilk kapanan çift; 0|0 = 10; lobide bağlantı bildirimi
 - Kullanıcı canlı oyunda hatayı gösterdi: telefon masaya ilk gelen çift değil, **iki yanı ilk kapanan çift** ([[04 - Oyun Kuralları]]). Motor ve ekran düzeltildi (A-15'teki "masaya gelen ilk çift" yazımının yerine).
 - Tek kalan 0|0 Telefon'da 10; ek tur sonrası eşitlikte bir tur daha; takımsız dominant yorumu: kullanıcı onayladı.

@@ -43,6 +43,7 @@ Domino'da **iki oyun türü** var: **101** ve **Telefon (365)** (kullanıcı, 20
 - **365 anı (cevap, 2026-12-02):** 365'e ulaşmaya **tur sonunda** bakılır (tur ortasında oyun bitmez). Yalnız bir taraf 365'i geçtiyse o kazanır.
 - **İki taraf birden 365'i geçerse (cevap, 2026-12-02):** bir tur daha oynanır; o turun sonunda **en çok puanı olan** kazanır. Ek turdan sonra da eşitse yine bir tur daha (cevap, 2026-12-03).
 - **Tek kalan 0|0 (cevap, 2026-12-03):** 10 sayılır (101'deki R-12 gibi).
+- **Çiftleri birlikte atma (kullanıcı, 2026-12-03):** sırası gelen oyuncu elindeki 2, 3 ya da 4 **çifti** aynı hamlede atabilir; her çift **ayrı bir açık uca** gider (telefon açılmadan en çok 2, açıldıktan sonra en çok 4). Yalnız hepsi konduktan sonraki uç toplamı 5'in katıysa atılabilir; puan **bir kez, son toplamdan** yazılır (ara toplamlar yazılmaz). Tek taşla puan yazılabiliyorken de serbesttir. Örnek: uçlar 4 ve 1, elde 4|4 ve 1|1: 4|4 sola + 1|1 sağa = 8 + 2 = 10.
 - **Takımsız Telefon'da dominant (cevap, 2026-12-03):** kazananın rakiplerinden en yüksek puanlısı eşiğin altındaysa genel skora 2.
 
 ### Telefon: açık sorular
