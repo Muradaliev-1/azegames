@@ -10,7 +10,7 @@ Yeni oturum en üste eklenir.
 - **Kurallar (benim seçimim, kullanıcı değiştirebilir):** yalnız sonuna kadar oynanan maç sayılır (yarıda bırakılan sayılmaz); kazanmak = benim tarafım (takımda takımım) `match_winner`. Hesap yok (Ü3): `localStorage`, yalnız bu cihaz/tarayıcı. Aynı maç sonu yeniden bağlanmada tekrar gelirse bir kez sayılır (anahtar: oda, tür, tur, skorlar; son 20 anahtar tutulur).
 - **Kod:** `frontend/src/stats.ts` (saf işlevler + depo), `main.ts` `receive` (sunucu mesajı ve test `feed` aynı yoldan), `view.ts` `setStats`.
 - **Testler:** vitest ST-1 (maç sonu tespiti, takımlı/takımsız kazanan, tür, bir kez sayma, bozuk/erişilemeyen depo) → 45/45. e2e E-20 (`feed` ile maç sonu, tekrar gelen sonuç, süren maç sayılmaz, yenilemede kalır) → tam e2e 22/22. Gerçek bir maçın sonuna kadar oynanıp sayılması uçtan uca denenmedi (tam maç testte çok uzun); gerçek mesaj aynı `receive` yolundan geçer.
-- Canlıya alınmadı.
+- Commit: frontend 0a968c9. **Canlıda (2026-12-04, kullanıcı onayıyla):** Vercel paketinde yeni kod var; canlı sitede domino menüsünde "Statistika · bu cihaz / Hələ bitmiş oyun yoxdur" görüldü.
 
 ## 2026-12-04 · Ü2 kurallar ekranı
 - **Ne:** domino menüsünde "Kurallar" bağlantısı; pencerede 101 ve Telefon sekmeleri, bölüm başlıkları ve maddeler; ✕, Esc ya da dış tıkla kapanır, telefonda sığar ve içi kayar. Metin `frontend/src/rules.ts`, üç dilde (AZ ve RU Claude çevirisi, anadili konuşan biri okumalı).
