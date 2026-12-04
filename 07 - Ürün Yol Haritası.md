@@ -47,7 +47,7 @@ Neden arkadaşlık uygulama geneli: dominoda eklediğin arkadaşı nərd gelince
 - **Domino tam (A-10):** 101'in 3 kişilik ve takımsız 4 kişilik modları (F-08) ve Telefon (365) (F-07): motor + test + mutant, masa kurma ekranında açılır. Her ayarda bot oynar (gücü ölçülmeden "güçlü" denmez).
   - **F-08 yapıldı ve canlıda (2026-12-02, A-14):** motor, oda, ekran, testler; canlı kontrol 06'da. Otomatik odada bot devralma da canlıda.
   - **F-07 Telefon yapıldı (2026-12-02, A-15):** motor, oda, çatallı tahta, masa kurma; testli ve canlıda (2026-12-02). Açık kural soruları kapandı (0|0 = 10, ek turda eşitse bir tur daha); telefon kuralı düzeltildi ve çiftleri birlikte atma eklendi (A-16, A-17, canlıda 2026-12-03). Sırada kurallar ekranı, istatistik, ayarlar.
-- Kurallar ekranı, temel istatistik (oynanan, kazanılan), ayarlar.
+- ~~Kurallar ekranı~~ **yapıldı (2026-12-04):** domino menüsünde 101 ve Telefon sekmeleri, üç dilde (06). Kalan: temel istatistik (oynanan, kazanılan), ayarlar.
 **Bitti:** kapalı testte (5 ila 10 gerçek kullanıcı) bir hafta hatasız oynanır.
 
 ### Ü3 · Hesap ve arkadaşlar (uygulama geneli)

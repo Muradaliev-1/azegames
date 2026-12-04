@@ -5,6 +5,13 @@ tags: [az-oyunlari, gunluk]
 
 Yeni oturum en üste eklenir.
 
+## 2026-12-04 · Ü2 kurallar ekranı
+- **Ne:** domino menüsünde "Kurallar" bağlantısı; pencerede 101 ve Telefon sekmeleri, bölüm başlıkları ve maddeler; ✕, Esc ya da dış tıkla kapanır, telefonda sığar ve içi kayar. Metin `frontend/src/rules.ts`, üç dilde (AZ ve RU Claude çevirisi, anadili konuşan biri okumalı).
+- **Kaynak:** yalnız [[04 - Oyun Kuralları]] ve tezin `03 - Kurallar.md` (R-01..R-28); yeni kural yazılmadı. Kurallar değişirse `rules.ts` de değişmeli.
+- **Testler:** vitest TR-1 (üç dilde aynı bölüm ve madde sayısı, maddelerde aynı sayılar; temel değerler: 101, 13, 0|0 = 10, 365, 5|5 ve 5|0 açılışı, telefon kuralı, 225, birlikte atma örneği) → vitest 42/42. e2e E-19 (menüden açma, iki sekme, üç kapatma yolu, 390×700'de sığma ve kayma, RU metni) → tam e2e 21/21.
+- **Test yardımcısı düzeltmesi:** E-15 tam koşuda takıldı (tek başına 6'da 1). Sebep uygulama değil: dokunma modunda yardımcı taşın ortasına basıyordu, kalabalık elde (çok çekiş) orta yandaki taşın altında kalıyor, tıklama zaman aşımına düşüyordu. `e2e/helpers.ts` artık taşın kalkma animasyonunun bitmesini bekleyip görünen bir noktasına basıyor (`visiblePoint`). İlk düzeltme animasyonu beklemediği için E-8'i bozdu; beklemeyle E-8 ve E-15 5'er kez geçti.
+- Canlıya alınmadı.
+
 ## 2026-12-03 · Telefon: çiftleri birlikte atma (A-17)
 - **Kural (kullanıcı, ekran görüntüsüyle):** uçlar 4 ve 1, elde 4|4 ve 1|1: ikisi birlikte atılınca 8 + 2 = 10 yazılır. Sorulara cevap: yalnız çiftler; her biri ayrı uca; puan yalnız son toplamdan bir kez; tek taşla puan yazılabiliyorken de serbest, ama yalnız son toplam puan yazdırıyorsa atılır. 04'e yazıldı.
 - **Motor:** `MultiMove` (en az 2 çift, kanonik kol sırası), `TelBoard.multi_moves_for` (çift yalnız kendi sayısındaki uca; çift konmak başka çifti kapatmadığı için açık kollar atma boyunca aynı), `legal_moves` tek taşlar + birlikte atmalar, `apply` her parça için olay yazar ve puanı bir kez son toplamdan alır, `joined` olay sıraları. Bot (`telefon-greedy`) birlikte atmayı da puana göre seçer. T-T9: kullanıcının örneği (yalnız 4|4 L + 1|1 R = 10), puansız grup yok, çift olmayan reddedilir, telefon açıkken 3 kol (2|2+4|4+5|5 = 25), bot 15'lik tek taş yerine 25'i seçer.
