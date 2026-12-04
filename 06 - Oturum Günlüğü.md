@@ -10,7 +10,7 @@ Yeni oturum en üste eklenir.
 - **Kaynak:** yalnız [[04 - Oyun Kuralları]] ve tezin `03 - Kurallar.md` (R-01..R-28); yeni kural yazılmadı. Kurallar değişirse `rules.ts` de değişmeli.
 - **Testler:** vitest TR-1 (üç dilde aynı bölüm ve madde sayısı, maddelerde aynı sayılar; temel değerler: 101, 13, 0|0 = 10, 365, 5|5 ve 5|0 açılışı, telefon kuralı, 225, birlikte atma örneği) → vitest 42/42. e2e E-19 (menüden açma, iki sekme, üç kapatma yolu, 390×700'de sığma ve kayma, RU metni) → tam e2e 21/21.
 - **Test yardımcısı düzeltmesi:** E-15 tam koşuda takıldı (tek başına 6'da 1). Sebep uygulama değil: dokunma modunda yardımcı taşın ortasına basıyordu, kalabalık elde (çok çekiş) orta yandaki taşın altında kalıyor, tıklama zaman aşımına düşüyordu. `e2e/helpers.ts` artık taşın kalkma animasyonunun bitmesini bekleyip görünen bir noktasına basıyor (`visiblePoint`). İlk düzeltme animasyonu beklemediği için E-8'i bozdu; beklemeyle E-8 ve E-15 5'er kez geçti.
-- Canlıya alınmadı.
+- Commit: frontend 513af06. **Canlıda (2026-12-04, kullanıcı onayıyla):** Vercel paketinde yeni ekran var; canlı sitede domino menüsü → Qaydalar → Telefon sekmesi açıldı (AZ metin, kayma çalışıyor).
 
 ## 2026-12-03 · Telefon: çiftleri birlikte atma (A-17)
 - **Kural (kullanıcı, ekran görüntüsüyle):** uçlar 4 ve 1, elde 4|4 ve 1|1: ikisi birlikte atılınca 8 + 2 = 10 yazılır. Sorulara cevap: yalnız çiftler; her biri ayrı uca; puan yalnız son toplamdan bir kez; tek taşla puan yazılabiliyorken de serbest, ama yalnız son toplam puan yazdırıyorsa atılır. 04'e yazıldı.
