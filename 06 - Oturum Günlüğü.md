@@ -5,6 +5,15 @@ tags: [az-oyunlari, gunluk]
 
 Yeni oturum en üste eklenir.
 
+## 2026-12-05 · Ü2 ayarlar: ses ve titreşim
+- **Kullanıcı seçimi:** ayarlar ekranında ses ve titreşim.
+- **Ne:** ana menüde (dil seçiminin altında) "Ayarlar": Ses ve Titreşim düğmeleri, varsayılan ikisi açık, bu cihazda saklanır (`localStorage`); açınca kısa örnek ses/titreşim.
+- **Sesler (ilk kez; dosya yok, WebAudio sentezi, lisans yok):** taş konunca tık (kendi hamlem tıklanınca, başkasınınki mesajla), pas alçak ton, bazardan çekiş çift tık, puan yazılınca iki notalı ding, sıra bana geçince tek ton, tur sonu kazanınca yükselen / kaybedince inen notalar. Eşitlikte ses yok. Tarayıcı kuralı: ses bağlamı ilk dokunuşta açılır.
+- **Titreşim:** kendi taşım ve çekişim (önceden vardı) + sıra bana geçince (yeni); hepsi ayara bağlı.
+- **Kod:** `src/settings.ts`, `src/cues.ts` (hangi mesajda hangi işaret, saf), `src/sound.ts`, `main.ts` (`receive` içinde işaretler; `view.haptic` kalktı), `view.ts` `setSettings`.
+- **Testler:** vitest SN-1 (işaretler), SN-2 (ayar deposu) → 51/51. e2e E-21 (düğmeler, kapalıyken ses/titreşim yok, yenilemede kalır, bota karşı gerçek oyunda sunucu mesajıyla ses) → tam e2e 23/23. Seslerin kulağa nasıl geldiği test edilemez; kullanıcı telefonda dinlemeli.
+- Canlıya alınmadı.
+
 ## 2026-12-04 · Ü2 temel istatistik
 - **Ne:** domino menüsünde "İstatistik · bu cihaz" kutusu; oyun türüne göre (101, Telefon) biten maç, kazanılan maç ve yüzde. Maç yoksa "Henüz biten maç yok".
 - **Kurallar (benim seçimim, kullanıcı değiştirebilir):** yalnız sonuna kadar oynanan maç sayılır (yarıda bırakılan sayılmaz); kazanmak = benim tarafım (takımda takımım) `match_winner`. Hesap yok (Ü3): `localStorage`, yalnız bu cihaz/tarayıcı. Aynı maç sonu yeniden bağlanmada tekrar gelirse bir kez sayılır (anahtar: oda, tür, tur, skorlar; son 20 anahtar tutulur).
