@@ -12,7 +12,7 @@ Yeni oturum en üste eklenir.
 - **Titreşim:** kendi taşım ve çekişim (önceden vardı) + sıra bana geçince (yeni); hepsi ayara bağlı.
 - **Kod:** `src/settings.ts`, `src/cues.ts` (hangi mesajda hangi işaret, saf), `src/sound.ts`, `main.ts` (`receive` içinde işaretler; `view.haptic` kalktı), `view.ts` `setSettings`.
 - **Testler:** vitest SN-1 (işaretler), SN-2 (ayar deposu) → 51/51. e2e E-21 (düğmeler, kapalıyken ses/titreşim yok, yenilemede kalır, bota karşı gerçek oyunda sunucu mesajıyla ses) → tam e2e 23/23. Seslerin kulağa nasıl geldiği test edilemez; kullanıcı telefonda dinlemeli.
-- **Canlıda (kullanıcı onayı):** frontend `28d2780` push (yalnız ekran, sunucu yeniden başlamadı; öncesi pano boş, `/rooms` 0 oda). Vercel paketi `index-CAkl-K73.js` `domino.settings` içeriyor. Canlı ana menüde "Ayarlar · Səs · Vibrasiya" görünüyor; Səs düğmesi kapanıp açılınca `aria-pressed` ve `localStorage` doğru değişti. Seslerin kulağa gelişi hâlâ kullanıcıda.
+- **Canlıda (kullanıcı onayı):** frontend `28d2780` push (yalnız ekran, sunucu yeniden başlamadı; öncesi pano boş, `/rooms` 0 oda). Vercel paketi `index-CAkl-K73.js` `domino.settings` içeriyor. Canlı ana menüde "Ayarlar · Səs · Vibrasiya" görünüyor; Səs düğmesi kapanıp açılınca `aria-pressed` ve `localStorage` doğru değişti. Kullanıcı canlıda denedi: sesler güzel, değişiklik istenmedi (2026-12-05).
 
 ## 2026-12-04 · Ü2 temel istatistik
 - **Ne:** domino menüsünde "İstatistik · bu cihaz" kutusu; oyun türüne göre (101, Telefon) biten maç, kazanılan maç ve yüzde. Maç yoksa "Henüz biten maç yok".
