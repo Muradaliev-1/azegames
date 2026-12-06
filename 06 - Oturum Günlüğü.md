@@ -5,6 +5,14 @@ tags: [az-oyunlari, gunluk]
 
 Yeni oturum en üste eklenir.
 
+## 2026-12-06 · Ü3 veritabanı: misafir hesabı ve arkadaş kodu (sunucu tarafı)
+- **Kullanıcı seçimi:** Ü3'e veritabanıyla başla; yer Neon (A-18).
+- **Ne:** `backend/store.py` (kalıcı kayıt: `users`, `identities`, `friends`; canlıda `DATABASE_URL`, yerelde SQLite `data/app.db`), `backend/accounts.py` (HTTP: `/api/guest`, `/api/me` al/değiştir/sil, `/api/friends` listele/ekle/sil; kimlik `Authorization: Bearer`). `main.py` router'ı bağlar; `requirements.txt` + `psycopg[binary]`.
+- **Gizlilik:** misafir anahtarı veritabanında yalnız SHA-256 özetiyle; başkasına yalnız ad ve arkadaş kodu gider, iç kimlik gitmez. Hesap silinince arkadaşlıklar da silinir.
+- **Testler:** T-HS1..HS4 (`tests/test_accounts.py`; HS4 yalnız Postgres adresiyle, şimdi atlandı). Tam backend: 180 geçti, 0 kaldı, 1 atlandı. 11 yeni mutant (`tools/mutation_check.py`, Ü3), yalnız hesap testleriyle koşuldu: 11/11 yakalandı. Tam mutasyon koşusu (167 mutant, saatler) koşulmadı; eski kod değişmedi.
+- **Ekran tarafı yok** (profil, arkadaş listesi henüz ekranda değil). Canlıya alınmadı; Neon hesabı açılmadan canlıda kalıcı olmaz (Render diski geçici).
+- **Açık soru:** U-15 (arkadaş ekleme hemen mi, onaylı mı).
+
 ## 2026-12-05 · Ü2 ayarlar: ses ve titreşim
 - **Kullanıcı seçimi:** ayarlar ekranında ses ve titreşim.
 - **Ne:** ana menüde (dil seçiminin altında) "Ayarlar": Ses ve Titreşim düğmeleri, varsayılan ikisi açık, bu cihazda saklanır (`localStorage`); açınca kısa örnek ses/titreşim.

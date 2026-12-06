@@ -5,6 +5,13 @@ tags: [az-oyunlari, karar]
 
 Yeni karar en üste eklenir. Biçim: ID · tarih · karar · gerekçe · geri alınabilir mi.
 
+## A-18 · 2026-12-06 · Ü3 veritabanı: Neon Postgres; misafir hesabı ve arkadaş kodu
+- **Kullanıcı seçimi:** hesap ve arkadaş kaydı Neon'da (ücretsiz Postgres, süresi dolmuyor). Render'ın ücretsiz veritabanı 30 günde siliniyor (Render değişiklik günlüğü), Supabase'in ücretsiz projeyi bir hafta kullanılmayınca durdurduğu bildiriliyor (ikincil kaynaklar, resmi sayfa doğrulanmadı). Neon'un bugünkü ücretsiz sınırları resmi sayfadan doğrulanmadı; hesap açılırken bakılmalı.
+- **Uygulama (Claude):** `backend/store.py` düz SQL, iki veritabanında geçerli: canlıda `DATABASE_URL` (Neon), yerelde ve testte SQLite (`data/app.db`, git dışı). Ek kütüphane yalnız `psycopg` (yalnız Postgres adresinde yüklenir). Tablolar: `users` (ad, arkadaş kodu), `identities` (giriş yolu: şimdilik `guest`; Apple/Google aynı tabloya), `friends`.
+- **Misafir hesabı:** sunucu gizli anahtar üretir, istemci saklar; veritabanında yalnız SHA-256 özeti. Başkasına yalnız ad ve 6 karakterli arkadaş kodu gösterilir.
+- **Arkadaş ekleme:** kodla, iki yönlü (kodu paylaşmak onay sayılır). İstek/onay akışı açık soru U-15.
+Geri alınabilir: evet (SQL düz; başka Postgres'e taşınır).
+
 ## A-17 · 2026-12-03 · Telefon: çiftleri birlikte atma
 - Kural kullanıcıdan ([[04 - Oyun Kuralları]]): 2-4 çift, her biri ayrı uca, yalnız son uç toplamı 5'in katıysa, puan bir kez. Uygulama kararı (Claude): birlikte atma ayrı bir düğmeyle oynanır (sürükle-bırakta iki taşı birden taşımak zor ve tek taş hamlesiyle karışır); her geçerli grup bir düğme, üzerinde yazacağı puan.
 - Test için istemciye `__domino.feed` (sunucu mesajını yalnız istemcide uygular) eklendi; oyun mantığı kullanmaz.
@@ -106,4 +113,5 @@ Kullanıcı kararları (2026-11-26): (1) Tek uygulama; içinden domino, nərd, �
 - ~~U-04, U-05, U-06, U-07, U-08, U-09~~ cevaplandı (A-10, 2026-11-29).
 - ~~U-10, U-11, U-12~~ cevaplandı (A-11, 2026-11-29).
 - **U-13** Aynı kişi iPhone'da Apple, Android'de Google ile girerse iki ayrı hesap olur. Hesap birleştirme (ikisini bağlama) ilk sürümde gerekli mi? Ü3'te karar.
+- **U-15** Arkadaş ekleme: kodu girince hemen iki taraf arkadaş mı olsun (şimdiki, A-18), yoksa öbür taraf istek görüp onaylasın mı?
 - ~~**U-14** Azərbaycanca ve Rusça arayüz metinleri Claude çevirisi; kim gözden geçirecek?~~ **Kapandı (2026-12-01):** kullanıcı çevirilere baktı, uygun ("güzel baktım çevirilere").
