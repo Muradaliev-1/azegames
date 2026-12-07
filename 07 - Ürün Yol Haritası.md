@@ -53,7 +53,7 @@ Neden arkadaşlık uygulama geneli: dominoda eklediğin arkadaşı nərd gelince
 ### Ü3 · Hesap ve arkadaşlar (uygulama geneli)
 - Giriş: iOS'ta Apple, Android'de Google (A-11); misafir ve iki platformda aynı hesap U-13. Profil.
 - Arkadaş ekleme (kod ya da bağlantıyla), arkadaş listesi, çevrimiçi durumu, oyuna davet.
-- Veritabanı: **sunucu tarafı yapıldı (2026-12-06, A-18):** Neon Postgres / yerelde SQLite, misafir hesabı, arkadaş kodu, arkadaş ekle/listele/sil uçları, testli (06). **Ekran yapıldı (2026-12-07):** ana menüde profil ve arkadaşlar penceresi (06). Kalan: Neon hesabı (kullanıcı) ve canlı bağlantı, sonra arkadaşı masaya davet, çevrimiçi durumu ve Apple/Google girişi.
+- Veritabanı: **sunucu tarafı yapıldı (2026-12-06, A-18):** Neon Postgres / yerelde SQLite, misafir hesabı, arkadaş kodu, arkadaş ekle/listele/sil uçları, testli (06). **Ekran yapıldı (2026-12-07):** ana menüde profil ve arkadaşlar penceresi (06). **Canlıda, Neon'a bağlı (2026-12-07).** Kalan: arkadaşı masaya davet, çevrimiçi durumu ve Apple/Google girişi.
 **Bitti:** iki telefonda iki hesap birbirini ekler, biri diğerini domino masasına davet eder, davet bildirimden açılır.
 
 ### Ü4 · Yayına hazırlık
