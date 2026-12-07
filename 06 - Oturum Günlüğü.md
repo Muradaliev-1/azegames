@@ -5,6 +5,12 @@ tags: [az-oyunlari, gunluk]
 
 Yeni oturum en üste eklenir.
 
+## 2026-12-07 · Ü3 ekran: profil ve arkadaşlar penceresi
+- **Ne:** ana menüde (oyunların üstünde) "Profil ve arkadaşlar" bağlantısı. Pencere: profil yoksa ad sorup misafir profili açar (ad, domino ad kutusundaki kayıtlı addan önerilir); varsa ad, 6 karakterli arkadaş kodu (Kopyala), kodla arkadaş ekleme (küçük harf büyür, Enter ekler), arkadaş listesi, onaylı çıkarma. Hatalar üç dilde (geçersiz ad, kod yok, kendi kodun, liste dolu, sunucuya ulaşılamadı). Profil adı, domino menüsündeki ad kutusu boşsa onu doldurur.
+- **Kod:** `src/account.ts` (sunucu istemcisi; gizli anahtar `localStorage` `domino.account`; 401 gelirse anahtar silinir), `src/accountView.ts` (pencere), `main.ts`, `view.ts` (`onAccount`), `i18n.ts` (`acct.*`), `styles.css` (kurallar penceresinin görünümü paylaşıldı). e2e sunucusu her koşuda boş geçici SQLite ile (`playwright.config.ts` `DATABASE_URL`).
+- **Testler:** vitest AC-1 → 54/54. e2e E-22 (iki tarayıcı: profil, kodla arkadaşlık iki yönlü, hatalı/kendi kodu, yenilemede kalır, telefonda sığar, çıkarma iki yönden). Tam e2e: 23 geçti, 1 kaldı (E-19: profil düğmesi kuralların sınıfını paylaşıyordu, iki eşleşme); sınıf ayrıldı, menü testleri yeniden: 5/5 (E-12, E-19..E-22). Telefon ekran görüntüsünde pencere düzgün.
+- Canlıya alınmadı. Canlıda kalıcı olması için Neon `DATABASE_URL` gerekiyor (A-18); yoksa Render her yeniden başlamada profilleri unutur.
+
 ## 2026-12-06 · Ü3 veritabanı: misafir hesabı ve arkadaş kodu (sunucu tarafı)
 - **Kullanıcı seçimi:** Ü3'e veritabanıyla başla; yer Neon (A-18).
 - **Ne:** `backend/store.py` (kalıcı kayıt: `users`, `identities`, `friends`; canlıda `DATABASE_URL`, yerelde SQLite `data/app.db`), `backend/accounts.py` (HTTP: `/api/guest`, `/api/me` al/değiştir/sil, `/api/friends` listele/ekle/sil; kimlik `Authorization: Bearer`). `main.py` router'ı bağlar; `requirements.txt` + `psycopg[binary]`.
