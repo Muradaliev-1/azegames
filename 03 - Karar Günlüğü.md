@@ -5,11 +5,18 @@ tags: [az-oyunlari, karar]
 
 Yeni karar en üste eklenir. Biçim: ID · tarih · karar · gerekçe · geri alınabilir mi.
 
+## A-19 · 2026-12-07 · Ü3 arkadaş ekleme hemen (U-15); arkadaşı masaya çağırma, çevrimiçi durum
+- **Kullanıcı seçimi (U-15):** arkadaş kodu girilince iki taraf hemen arkadaş olur, istek/onay adımı yok. Gerekçe (Claude önerisi, kullanıcı kabul etti): kod yalnız bilerek paylaşılır, tahmini pratikte imkânsız (32^6 ≈ 1 milyar), istenmeyen kişi listeden iki yönlü çıkarılır. Kötüye kullanım görülürse onay adımı sonra eklenir (`friends` tablosuna durum sütunu).
+- **Kod deneme sınırı:** aynı hesap 10 dakikada en çok 10 yanlış kod girebilir; sonra bir süre reddedilir (bellekte, sunucu yeniden başlayınca sıfırlanır).
+- **Çevrimiçi durum:** uygulama açıkken hesap sunucuya ayrı bir canlı bağlantı açar. Yalnız arkadaşlar birbirinin çevrimiçi olup olmadığını görür; başka bilgi (hangi masada, ne oynuyor) gösterilmez.
+- **Masaya çağırma:** özel masanın lobisinde çevrimiçi arkadaşa "Çağır" denir; arkadaşın ekranında "Katıl / Hayır" çıkar, Katıl masaya kodla girer. Yalnız masada oturan çağırabilir, yalnız arkadaşını, aynı kişiyi 15 sn'de bir kez. Çağrı yalnız ana menüdeyken gösterilir (masadaki ya da oyundaki kişi rahatsız edilmez).
+Geri alınabilir: evet.
+
 ## A-18 · 2026-12-06 · Ü3 veritabanı: Neon Postgres; misafir hesabı ve arkadaş kodu
 - **Kullanıcı seçimi:** hesap ve arkadaş kaydı Neon'da (ücretsiz Postgres, süresi dolmuyor). Render'ın ücretsiz veritabanı 30 günde siliniyor (Render değişiklik günlüğü), Supabase'in ücretsiz projeyi bir hafta kullanılmayınca durdurduğu bildiriliyor (ikincil kaynaklar, resmi sayfa doğrulanmadı). Neon'un bugünkü ücretsiz sınırları resmi sayfadan doğrulanmadı; hesap açılırken bakılmalı.
 - **Uygulama (Claude):** `backend/store.py` düz SQL, iki veritabanında geçerli: canlıda `DATABASE_URL` (Neon), yerelde ve testte SQLite (`data/app.db`, git dışı). Ek kütüphane yalnız `psycopg` (yalnız Postgres adresinde yüklenir). Tablolar: `users` (ad, arkadaş kodu), `identities` (giriş yolu: şimdilik `guest`; Apple/Google aynı tabloya), `friends`.
 - **Misafir hesabı:** sunucu gizli anahtar üretir, istemci saklar; veritabanında yalnız SHA-256 özeti. Başkasına yalnız ad ve 6 karakterli arkadaş kodu gösterilir.
-- **Arkadaş ekleme:** kodla, iki yönlü (kodu paylaşmak onay sayılır). İstek/onay akışı açık soru U-15.
+- **Arkadaş ekleme:** kodla, iki yönlü (kodu paylaşmak onay sayılır). İstek/onay akışı açık soru U-15 (kapandı: A-19, hemen).
 Geri alınabilir: evet (SQL düz; başka Postgres'e taşınır).
 
 ## A-17 · 2026-12-03 · Telefon: çiftleri birlikte atma
@@ -113,5 +120,5 @@ Kullanıcı kararları (2026-11-26): (1) Tek uygulama; içinden domino, nərd, �
 - ~~U-04, U-05, U-06, U-07, U-08, U-09~~ cevaplandı (A-10, 2026-11-29).
 - ~~U-10, U-11, U-12~~ cevaplandı (A-11, 2026-11-29).
 - **U-13** Aynı kişi iPhone'da Apple, Android'de Google ile girerse iki ayrı hesap olur. Hesap birleştirme (ikisini bağlama) ilk sürümde gerekli mi? Ü3'te karar.
-- **U-15** Arkadaş ekleme: kodu girince hemen iki taraf arkadaş mı olsun (şimdiki, A-18), yoksa öbür taraf istek görüp onaylasın mı?
+- ~~**U-15** Arkadaş ekleme hemen mi, onaylı mı?~~ **Kapandı (2026-12-07, A-19):** hemen; onay adımı gerekirse sonra.
 - ~~**U-14** Azərbaycanca ve Rusça arayüz metinleri Claude çevirisi; kim gözden geçirecek?~~ **Kapandı (2026-12-01):** kullanıcı çevirilere baktı, uygun ("güzel baktım çevirilere").

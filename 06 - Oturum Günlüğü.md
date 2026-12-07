@@ -5,6 +5,15 @@ tags: [az-oyunlari, gunluk]
 
 Yeni oturum en üste eklenir.
 
+## 2026-12-07 · Ü3 arkadaşı masaya çağırma ve çevrimiçi durum (A-19)
+- **Kullanıcı seçimi:** U-15 kapandı, arkadaş ekleme hemen kalır (A-19); sıradaki iş arkadaşı masaya davet.
+- **Ne:** uygulama açıkken profil sahibi sunucuya ayrı bir canlı bağlantı açar (`/api/live`). Arkadaş listesinde çevrimiçi arkadaşın yanında yeşil nokta. Özel masanın lobisinde "Arkadaşını çağır": çevrimiçi arkadaşlar "Çağır" düğmesiyle (gönderince "Çağrıldı"). Çağrılanın ekranında, ana menüdeyse üstte "{ad} seni masasına çağırıyor · Katıl / Hayır" (60 sn sonra kaybolur); Katıl masaya kodla girer, ad kutusu boşsa profil adıyla. Masada ya da oyundaki kişiye çağrı gösterilmez.
+- **Kurallar (sunucu):** yalnız masada oturan çağırır (koltuk jetonu), masa özel, oyun başlamamış, boş koltuk var; yalnız arkadaşına, yalnız çevrimiçiyse; aynı kişiye 15 sn'de bir. Yanlış arkadaş kodu: hesap başına 10 dakikada 10 yanlış, sonra 429 (bellekte).
+- **Kod:** backend `presence.py` (yeni), `accounts.py` (arkadaş listesinde `online`, yanlış kod sınırı), `main.py`; frontend `src/live.ts` (yeni; yeniden bağlanma 2→30 sn, 25 sn'de bir ping), `accountView.ts` (`RoomFriends`, `InviteToast`, çevrimiçi nokta), `account.ts` (`invite`), `main.ts`, `view.ts` (`roomFriendsSlot`, `getName`), `i18n.ts`, `styles.css`.
+- **Testte bulunan iki hata, düzeltildi:** (1) arkadaş yeni eklenince çevrimiçi bilgisi gelmiyordu (canlı bağlantı yalnız açılışta liste alıyordu); artık her arkadaş listesi alınışında sunucunun `online` alanı birleştirilir. (2) Çağrı kutusu ana menü kartının arkasında kalıyordu, tıklanamıyordu (z-index); düzeltildi, telefon görüntüsünde üstte.
+- **Testler:** backend T-HS6 (kod sınırı), T-HS7 (canlı bağlantı, bildirimler, çağrı kuralları, kodla katılma) → hesap testleri 6 geçti, 1 atlandı (HS4). 12 yeni mutant (A-19) 12/12 yakalandı (`mutation_check.py --match A-19`; yeni `--match` seçeneği, `run.py --only accounts`). vitest LV-1 → 59/59. e2e E-23 (iki tarayıcı: çevrimiçi nokta, lobide Çağır, telefonda çağrı kutusu, Katıl ile aynı masaya oturur, kapatınca çevrimdışı) geçti. Tam koşu: backend 183 geçti, 0 kaldı, 1 atlandı; e2e 25/25. Tam mutasyon koşusu (170 mutant, saatler) koşulmadı; eski kod değişmedi.
+- Canlıya alınmadı.
+
 ## 2026-12-07 · Ü3 Neon bağlantısı (yerel)
 - **Kullanıcı:** Neon projesi açtı (`red-dawn-86315880`, bölge `aws-eu-central-1` Frankfurt). Neon'un `neon init` talimatı yerine kullanıcı yalın yolu seçti: Neon aracı (npm, `neon` 9.15.0) kuruldu, tarayıcıdan giriş yapıldı, bağlantı adresi yalnız `backend/.env`'ye yazıldı (git dışı, sohbete basılmadı). `neon.ts`, JS paketleri, Claude MCP/skill kurulmadı. Yerelde `psycopg` kuruldu (requirements'ta zaten vardı).
 - **Bulgu ve düzeltme:** Neon boşta kalınca veritabanını uyutur, sunucunun açık tuttuğu bağlantı düşer. `store.py` düşmüş bağlantıda bir kez yeniden bağlanıp sorguyu tekrarlar; bağlantı açıksa (gerçek SQL hatası) tekrarlamaz.
