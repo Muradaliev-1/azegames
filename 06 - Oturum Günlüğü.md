@@ -5,6 +5,12 @@ tags: [az-oyunlari, gunluk]
 
 Yeni oturum en üste eklenir.
 
+## 2026-12-07 · Ü3 Neon bağlantısı (yerel)
+- **Kullanıcı:** Neon projesi açtı (`red-dawn-86315880`, bölge `aws-eu-central-1` Frankfurt). Neon'un `neon init` talimatı yerine kullanıcı yalın yolu seçti: Neon aracı (npm, `neon` 9.15.0) kuruldu, tarayıcıdan giriş yapıldı, bağlantı adresi yalnız `backend/.env`'ye yazıldı (git dışı, sohbete basılmadı). `neon.ts`, JS paketleri, Claude MCP/skill kurulmadı. Yerelde `psycopg` kuruldu (requirements'ta zaten vardı).
+- **Bulgu ve düzeltme:** Neon boşta kalınca veritabanını uyutur, sunucunun açık tuttuğu bağlantı düşer. `store.py` düşmüş bağlantıda bir kez yeniden bağlanıp sorguyu tekrarlar; bağlantı açıksa (gerçek SQL hatası) tekrarlamaz.
+- **Testler:** T-HS4 gerçek Neon'a karşı iki kez geçti (hesap, arkadaş, düşürülen bağlantıdan dönüş, SQL hatası gizlenmiyor; ~3 sn). Yeni T-HS5 aynı davranışı sahte bağlantıyla sınar (Neon adresi gerekmez). Uygulama testleri 36 geçti, 1 atlandı (HS4, adres verilmeden). Ü3 mutantları 13/13 yakalandı (2 yeni).
+- **Kalan:** adresin Render'a `DATABASE_URL` olarak girilmesi (kullanıcı), sonra canlıya alma.
+
 ## 2026-12-07 · Ü3 ekran: profil ve arkadaşlar penceresi
 - **Ne:** ana menüde (oyunların üstünde) "Profil ve arkadaşlar" bağlantısı. Pencere: profil yoksa ad sorup misafir profili açar (ad, domino ad kutusundaki kayıtlı addan önerilir); varsa ad, 6 karakterli arkadaş kodu (Kopyala), kodla arkadaş ekleme (küçük harf büyür, Enter ekler), arkadaş listesi, onaylı çıkarma. Hatalar üç dilde (geçersiz ad, kod yok, kendi kodun, liste dolu, sunucuya ulaşılamadı). Profil adı, domino menüsündeki ad kutusu boşsa onu doldurur.
 - **Kod:** `src/account.ts` (sunucu istemcisi; gizli anahtar `localStorage` `domino.account`; 401 gelirse anahtar silinir), `src/accountView.ts` (pencere), `main.ts`, `view.ts` (`onAccount`), `i18n.ts` (`acct.*`), `styles.css` (kurallar penceresinin görünümü paylaşıldı). e2e sunucusu her koşuda boş geçici SQLite ile (`playwright.config.ts` `DATABASE_URL`).
