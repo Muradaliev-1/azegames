@@ -5,6 +5,11 @@ tags: [az-oyunlari, karar]
 
 Yeni karar en üste eklenir. Biçim: ID · tarih · karar · gerekçe · geri alınabilir mi.
 
+## A-20 · 2026-12-08 · Ü4 telefon paketi: önce Android, Capacitor 9, paket kimliği `az.azegames.domino`
+- **Kullanıcı seçimi:** Ü4'e Android paketiyle başla (iOS Mac ve Apple hesabı ister, U-03 açık). Paket kimliği `az.azegames.domino` (Play'e ilk yüklemeden sonra değişmez; yüklemeden önce U-02 ile yeniden bakılabilir). Yalın kurulum: Android Studio yok; JDK 21 taşınabilir (`%LOCALAPPDATA%\DominoAI-tools`, mevcut Java 26'ya ve sistem ayarlarına dokunulmadı), Android komut satırı araçları ve SDK `%LOCALAPPDATA%\Android\Sdk`. SDK lisanslarını kullanıcı onayıyla Claude kabul etti (ücretsiz). Deneme kullanıcının kendi Android telefonunda, APK ile.
+- **Uygulama (Claude):** Capacitor 9.1.1 (`frontend/android`, `capacitor.config.ts`); paket web derlemesini (`dist`) içerir, sunucu aynı (Render). Uygulamada paylaşılan davet bağlantısı web sitesine gider (`platform.ts`), servis çalışanı kapalı, güvenli alan payı Capacitor'un CSS değişkenlerinden. Simge ve açılış ekranı sitenin simgesinden (`scripts/android_icons.py`).
+Geri alınabilir: evet (paket kimliği yalnız Play'e yüklenene kadar).
+
 ## A-19 · 2026-12-07 · Ü3 arkadaş ekleme hemen (U-15); arkadaşı masaya çağırma, çevrimiçi durum
 - **Kullanıcı seçimi (U-15):** arkadaş kodu girilince iki taraf hemen arkadaş olur, istek/onay adımı yok. Gerekçe (Claude önerisi, kullanıcı kabul etti): kod yalnız bilerek paylaşılır, tahmini pratikte imkânsız (32^6 ≈ 1 milyar), istenmeyen kişi listeden iki yönlü çıkarılır. Kötüye kullanım görülürse onay adımı sonra eklenir (`friends` tablosuna durum sütunu).
 - **Kod deneme sınırı:** aynı hesap 10 dakikada en çok 10 yanlış kod girebilir; sonra bir süre reddedilir (bellekte, sunucu yeniden başlayınca sıfırlanır).

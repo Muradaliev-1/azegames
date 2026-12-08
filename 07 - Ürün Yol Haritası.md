@@ -57,7 +57,7 @@ Neden arkadaşlık uygulama geneli: dominoda eklediğin arkadaşı nərd gelince
 **Bitti:** iki telefonda iki hesap birbirini ekler, biri diğerini domino masasına davet eder, davet bildirimden açılır.
 
 ### Ü4 · Yayına hazırlık
-- Telefon paketi (Capacitor, F-03): **iOS ve Android birlikte** (A-10).
+- Telefon paketi (Capacitor, F-03): **iOS ve Android birlikte** (A-10). **Android ilk APK derlendi (2026-12-08, A-20):** Capacitor 9, hata ayıklama APK'sı; telefonda deneme kullanıcıda. Kalan: telefonda deneme ve düzeltmeler, davet bağlantısının uygulamayı açması, bildirimler, imzalı sürüm, iOS (U-03).
 - Sunucu: ücretsiz Render gerçek kullanıcıyı kaldırmaz (uykuya geçer, bellek sınırlı); ücretli plan ve maliyet hesabı.
 - Hata kaydı ve izleme; gizlilik politikası; şikâyet / engelleme; mağaza sayfası, ad (U-02), simge, ekran görüntüleri.
 - Hukuk: KVKK ve Azerbaycan veri kuralları, reşit olmayan kullanıcılar (incelenmedi).

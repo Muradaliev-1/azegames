@@ -5,6 +5,13 @@ tags: [az-oyunlari, gunluk]
 
 Yeni oturum en üste eklenir.
 
+## 2026-12-08 · Ü4 Android paketi (ilk APK)
+- **Kullanıcı seçimi:** sıradaki iş Android paketi; yalın kurulum, paket kimliği `az.azegames.domino`, deneme kendi telefonunda (A-20). SDK lisans kabulü soruldu, onaylandı (ücretsiz olduğu, eksisinin yalnız disk yeri olduğu açıklandı).
+- **Kurulum (proje dışı, kullanıcı onayıyla):** Microsoft OpenJDK 21.0.13 zip → `%LOCALAPPDATA%\DominoAI-tools\jdk-21.0.13.1+2`; Android komut satırı araçları + `platform-tools`, `platforms;android-37.0`, `build-tools;37.0.0` → `%LOCALAPPDATA%\Android\Sdk` (438 MB). Gradle 9.8.2 kendi önbelleğine indi. Ortam değişkeni ve PATH değiştirilmedi; derlemede `JAVA_HOME`/`ANDROID_HOME` komutla verilir.
+- **Kod:** `@capacitor/core`, `@capacitor/android` 9.1.1, `@capacitor/cli` (geliştirme); `capacitor.config.ts`; `android/` (Capacitor şablonu, en düşük Android 8 / API 26, hedef API 37); `src/platform.ts` (uygulama içi mi; davet bağlantısı uygulamada web sitesine); `main.ts` (uygulamada servis çalışanı yok); `styles.css` (`--sat`/`--sab` önce Capacitor'un `--safe-area-inset-*` değişkeni); `scripts/android_icons.py` (simge, yuvarlak simge, uyarlanabilir simge, açılış ekranı); `npm run android:sync` (derle + Android'e kopyala).
+- **Derleme:** `gradlew assembleDebug` başarılı (ilk koşu 4 dk 40 sn). APK 5,1 MB, `aapt2` ile doğrulandı: paket `az.azegames.domino`, sürüm 1.0, hedef SDK 37, içinde güncel web paketi ve yeni simgeler. Kopyası `DominoAI/apk/domino-debug.apk` (git dışı). Hata ayıklama APK'sı, mağaza için değil (imzalı sürüm sonra).
+- **Testler:** vitest PL-1 → 61/61. Tam e2e ilk koşuda 24 geçti, 1 kaldı: E-18 (Telefon birlikte atma) zamanlamaya bağlı kararsızdı (verilen sahte durumu geç gelen bot hamlesi ya da sunucunun hamle reddi eziyordu; bu değişiklikten bağımsız). Test düzeltildi: sıra gerçek oyunda bana gelince durum verilir, iyimser hamle tıklamayla aynı adımda okunur. E-18 6/6, tam e2e 25/25. Uygulamanın telefonda çalıştığı denenmedi (kullanıcı deneyecek): giriş, oyun, profil, çağrı, güvenli alan payı, geri tuşu.
+
 ## 2026-12-07 · Ü3 arkadaşı masaya çağırma ve çevrimiçi durum (A-19)
 - **Kullanıcı seçimi:** U-15 kapandı, arkadaş ekleme hemen kalır (A-19); sıradaki iş arkadaşı masaya davet.
 - **Ne:** uygulama açıkken profil sahibi sunucuya ayrı bir canlı bağlantı açar (`/api/live`). Arkadaş listesinde çevrimiçi arkadaşın yanında yeşil nokta. Özel masanın lobisinde "Arkadaşını çağır": çevrimiçi arkadaşlar "Çağır" düğmesiyle (gönderince "Çağrıldı"). Çağrılanın ekranında, ana menüdeyse üstte "{ad} seni masasına çağırıyor · Katıl / Hayır" (60 sn sonra kaybolur); Katıl masaya kodla girer, ad kutusu boşsa profil adıyla. Masada ya da oyundaki kişiye çağrı gösterilmez.
